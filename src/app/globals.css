@@ -1,0 +1,383 @@
+@import "tailwindcss";
+
+/*
+ * What visitors on slow connections read until Google Sans arrives. Sized so that nearly all lines break at
+ * the same words, or the page would jump. Android has Roboto in place of Arial.
+ */
+@font-face {
+  font-family: "Google Sans Fallback";
+  font-weight: 400;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 101.5%;
+}
+
+@font-face {
+  font-family: "Google Sans Fallback";
+  font-weight: 700;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 99.5%;
+}
+
+@font-face {
+  font-family: "Google Sans Fallback Android";
+  font-weight: 400;
+  src: local("Roboto"), local("Roboto-Regular");
+  size-adjust: 102%;
+}
+
+@font-face {
+  font-family: "Google Sans Fallback Android";
+  font-weight: 700;
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 106%;
+}
+
+@theme {
+  --font-sans:
+    var(--font-google-sans), "Google Sans Fallback", "Google Sans Fallback Android", ui-sans-serif, system-ui,
+    sans-serif;
+
+  --color-paper: #f5f4f1;
+  --color-panel: #fefefd;
+  --color-card: #f8f7f4;
+  --color-stone: #eceae5;
+  --color-line: #e2e0d9;
+  --color-ink: #171a15;
+  --color-muted: #5b6057;
+  --color-forest: #2f5420;
+  --color-forest-deep: #223f17;
+  --color-leaf: #d8e7c3;
+  --color-leaf-soft: #ebf2e0;
+  --color-star: #f2a20c;
+  --color-rust: #a23b12;
+
+  --radius-card: 1.25rem;
+  --radius-panel: 1.75rem;
+
+  --shadow-float: 0 1px 2px rgb(40 44 32 / 0.06), 0 6px 20px rgb(40 44 32 / 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  summary,
+  label:has(input),
+  select {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-leaf);
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 86rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3.2vw, 2.5rem);
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 1.375rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+@utility btn-solid {
+  background: var(--color-forest);
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    background: var(--color-forest-deep);
+  }
+}
+
+@utility btn-line {
+  background: var(--color-panel);
+  border: 1px solid #c9c7bf;
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-forest);
+    color: var(--color-forest);
+  }
+}
+
+@utility btn-sm {
+  min-height: 2.25rem;
+  padding-inline: 0.875rem;
+  font-size: 0.8125rem;
+
+  /* Keeps a comfortable tap target on touch screens. */
+  @media (pointer: coarse) {
+    min-height: 2.75rem;
+  }
+}
+
+@utility icon-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  transition: background-color 150ms ease;
+
+  &:hover {
+    background: var(--color-leaf-soft);
+  }
+}
+
+/* Replaces the browser's own arrow, which sits too close to the edge. */
+@utility select-arrow {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171a15' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.875rem center;
+  background-size: 1rem;
+}
+
+@utility field {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.625rem 1rem;
+  border-radius: 0.875rem;
+  border: 1px solid #c9c7bf;
+  background-color: #fff;
+  font-size: 1rem;
+
+  &::placeholder {
+    color: #767b71;
+  }
+
+  &:focus {
+    outline: 2px solid var(--color-forest);
+    outline-offset: -1px;
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--color-rust);
+  }
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--color-forest);
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Slide-over panels and the search box are native dialogs. */
+@layer components {
+  .sheet {
+    --from: 100%;
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    background: transparent;
+    overflow: hidden;
+    transition:
+      display 260ms allow-discrete,
+      overlay 260ms allow-discrete;
+  }
+
+  .sheet::backdrop {
+    background: rgb(23 26 21 / 0);
+    transition:
+      background-color 260ms ease,
+      display 260ms allow-discrete,
+      overlay 260ms allow-discrete;
+  }
+
+  .sheet[open]::backdrop {
+    background: rgb(23 26 21 / 0.42);
+  }
+
+  .sheet-body {
+    transform: translateX(var(--from));
+    transition: transform 260ms cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+
+  .sheet[data-side="left"] .sheet-body {
+    --from: -100%;
+  }
+
+  .sheet[data-side="top"] .sheet-body {
+    transform: translateY(-1.5rem);
+    opacity: 0;
+    transition:
+      transform 200ms ease,
+      opacity 200ms ease;
+  }
+
+  .sheet[open] .sheet-body,
+  .sheet[data-side="top"][open] .sheet-body {
+    transform: none;
+    opacity: 1;
+  }
+
+  @starting-style {
+    .sheet[open]::backdrop {
+      background: rgb(23 26 21 / 0);
+    }
+
+    .sheet[open] .sheet-body {
+      transform: translateX(var(--from));
+    }
+
+    .sheet[data-side="top"][open] .sheet-body {
+      transform: translateY(-1.5rem);
+      opacity: 0;
+    }
+  }
+
+  .prose p + p,
+  .prose ul,
+  .prose p + ul {
+    margin-top: 1rem;
+  }
+
+  .prose h2 {
+    margin-top: 2.25rem;
+    margin-bottom: 0.625rem;
+    font-size: 1.375rem;
+    font-weight: 700;
+  }
+
+  .prose ul {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.125rem;
+    list-style: disc;
+  }
+
+  .prose ul li::marker {
+    color: var(--color-forest);
+  }
+}
+
+/* The house on the sign-in page. Its lights come on one after the other, and the door opens on the way out. */
+@layer components {
+  .room-light {
+    animation: light-on 420ms ease-out both;
+  }
+
+  .room-light-1 {
+    animation-delay: 250ms;
+  }
+
+  .room-light-2 {
+    animation-delay: 600ms;
+  }
+
+  .room-light-3 {
+    animation-delay: 1050ms;
+  }
+
+  .room-light-4 {
+    animation-delay: 1250ms;
+  }
+
+  .front-door {
+    transform-origin: left;
+    transition: transform 450ms cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+
+  .entry:has([aria-busy="true"]) .front-door {
+    transform: rotateY(-64deg);
+  }
+}
+
+@keyframes light-on {
+  from {
+    filter: brightness(0.28) saturate(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+}

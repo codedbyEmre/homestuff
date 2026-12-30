@@ -1,0 +1,57 @@
+# The whole shop:          docker compose up --build       http://localhost:8080
+# Only the API and data:   docker compose up -d db api     then pnpm dev on http://localhost:3000
+name: homestuff
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: homestuff
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-homestuff}
+      POSTGRES_DB: homestuff
+    # Reachable from this computer only.
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["db:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "homestuff", "-d", "homestuff"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./api
+    environment:
+      # GSS (Kerberos) is not used here, and the small Alpine image does not have its library.
+      ConnectionStrings__Shop: Host=db;Database=homestuff;Username=homestuff;Password=${POSTGRES_PASSWORD:-homestuff};GSS Encryption Mode=Disable
+      # The visitor's address and https come from the storefront, the only one that calls the API.
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+      # Card payment starts working once .env has the keys. See .env.example.
+      Iyzico__ApiKey: ${IYZICO_API_KEY:-}
+      Iyzico__SecretKey: ${IYZICO_SECRET_KEY:-}
+      Iyzico__BaseUrl: ${IYZICO_BASE_URL:-https://sandbox-api.iyzipay.com}
+      # The buttons for Google and Apple start working once .env has their keys. See .env.example.
+      Google__ClientId: ${GOOGLE_CLIENT_ID:-}
+      Google__ClientSecret: ${GOOGLE_CLIENT_SECRET:-}
+      Apple__ClientId: ${APPLE_CLIENT_ID:-}
+      Apple__TeamId: ${APPLE_TEAM_ID:-}
+      Apple__KeyId: ${APPLE_KEY_ID:-}
+      Apple__PrivateKey: ${APPLE_PRIVATE_KEY:-}
+      # Customers return from iyzico, Google and Apple to the one they came from. The second is for pnpm dev.
+      Site__Urls__0: ${SITE_URL:-http://localhost:8080}
+      Site__Urls__1: http://localhost:3000
+    ports: ["127.0.0.1:5080:8080"]
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+
+  web:
+    build: .
+    environment:
+      API_URL: http://api:8080
+    ports: ["8080:3000"]
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+
+volumes:
+  db:
