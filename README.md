@@ -17,7 +17,7 @@ API on .NET 10 and a PostgreSQL database, all started with one Docker command.
 ## Screenshots
 
 | Shop | Product page |
-| --- | --- |
+| :---: | :---: |
 | ![All products with categories and filters](docs/screenshots/shop.webp) | ![Wireless headphones with price, quantity and buttons](docs/screenshots/product.webp) |
 | **Cart** | **Sign-in** |
 | ![Cart with three products and the order summary](docs/screenshots/cart.webp) | ![Sign-in page with Google and Apple buttons next to a house made of room photos](docs/screenshots/sign-in.webp) |
