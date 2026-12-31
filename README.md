@@ -1,15 +1,47 @@
 # HomeStuff
 
-An online shop for home and lifestyle gadgets.
+An online shop for home and lifestyle gadgets, built as a full-stack project: a Next.js storefront, an ASP.NET Core
+API on .NET 10 and a PostgreSQL database, all started with one Docker command.
 
-- Storefront: Next.js 16, React 19, Tailwind CSS 4
-- API: ASP.NET Core on .NET 10, Entity Framework Core, ASP.NET Core Identity (`api/`)
-- Database: PostgreSQL 18
+![The home page, with a living room photo, the search field and the first products](docs/screenshots/home.webp)
+
+## Features
+
+- 47 products in six categories, with search, filters, sorting and collections
+- Product pages with a photo gallery, stock status and reviews
+- Cart, promo codes (try `WELCOME10` on a first order) and free standard shipping from $50
+- Checkout by card through iyzico with 3D Secure, or payment on delivery
+- Sign-in with email, Google or Apple, with order history and a cart and wishlist saved to the account
+- Layouts for phones and desktops
+
+## Screenshots
+
+| Shop | Product page |
+| --- | --- |
+| ![All products with categories and filters](docs/screenshots/shop.webp) | ![Wireless headphones with price, quantity and buttons](docs/screenshots/product.webp) |
+| **Cart** | **Sign-in** |
+| ![Cart with three products and the order summary](docs/screenshots/cart.webp) | ![Sign-in page with Google and Apple buttons next to a house made of room photos](docs/screenshots/sign-in.webp) |
+
+### On a phone
+
+| Home | Shop | Product |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/phone-home.webp" width="260" alt="Home page on a phone"> | <img src="docs/screenshots/phone-shop.webp" width="260" alt="Product list on a phone"> | <img src="docs/screenshots/phone-product.webp" width="260" alt="Product page on a phone"> |
+
+## Tech stack
+
+| Layer | Used |
+| --- | --- |
+| Storefront | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 |
+| API | ASP.NET Core Minimal APIs on .NET 10, Entity Framework Core, ASP.NET Core Identity |
+| Database | PostgreSQL 18 |
+| Payment and sign-in | iyzico, Google, Apple |
+| Running it | Docker Compose |
 
 The browser only talks to Next.js. Next.js passes `/api/*` on to the .NET API, which owns prices, stock,
 accounts and orders.
 
-## Run everything with Docker
+## Run it
 
 Needs [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 
@@ -22,6 +54,9 @@ a Docker volume between starts. `docker compose down` stops the shop, and `docke
 its data.
 
 ## Card payment
+
+<details>
+<summary>Set up card payment with iyzico test keys</summary>
 
 Cards are paid through [iyzico](https://docs.iyzico.com). Without keys the shop still works and offers payment on
 delivery only.
@@ -59,7 +94,12 @@ dotnet user-secrets set Iyzico:ApiKey "<your API key>"
 dotnet user-secrets set Iyzico:SecretKey "<your secret key>"
 ```
 
+</details>
+
 ## Sign in with Google and Apple
+
+<details>
+<summary>Get the Google and Apple keys</summary>
 
 Without keys, both buttons on `/sign-in` say that they are not set up yet, and signing in by email works as usual.
 
@@ -109,6 +149,8 @@ dotnet user-secrets set Google:ClientId "<your client ID>"
 ```bash
 dotnet user-secrets set Google:ClientSecret "<your client secret>"
 ```
+
+</details>
 
 ## Work on the storefront
 
@@ -197,3 +239,8 @@ build output. A folder outside of them, such as `~/dev`, avoids that.
 - No e-mails are sent, so there is no order receipt, no password reset and no check that an address is real.
 - There is no admin page. Order status, stock, prices and contact messages are changed or read in the database.
 - The legal pages are placeholders.
+
+## Credits
+
+Photos come from [Unsplash](https://unsplash.com). Products, prices, ratings and reviews are sample content.
+This is a demo project, not a real shop.
