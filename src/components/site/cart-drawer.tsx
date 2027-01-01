@@ -18,7 +18,7 @@ export function CartDrawer() {
   );
 
   return (
-    <Sheet open={open} onClose={close} side="right" title={count ? `Your Cart (${count})` : "Your Cart"}>
+    <Sheet open={open} onClose={close} side="right" title={count ? `Your cart (${count})` : "Your cart"}>
       <div className="flex-1 overflow-y-auto px-6 py-5">
         {status !== "ready" ? (
           <CatalogNotice status={status} />
@@ -37,7 +37,7 @@ export function CartDrawer() {
           </p>
           <div className="mt-4 grid grid-cols-2 gap-2.5">
             <Link href="/cart" className="btn btn-line">
-              View Cart
+              View cart
             </Link>
             <Link href="/checkout" className="btn btn-solid">
               Checkout

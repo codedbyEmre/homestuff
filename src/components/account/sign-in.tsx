@@ -20,9 +20,9 @@ const outcomeTexts: Record<string, (name: string) => string> = {
 };
 
 const titles: Record<View, { title: string; intro: string }> = {
-  choices: { title: "Come On In", intro: "Sign in to see your orders, and to find your cart and wishlist on every device." },
-  "sign-in": { title: "Sign In with Email", intro: "Your cart, wishlist and orders come with you to every device." },
-  register: { title: "Create Your Account", intro: "Your cart, wishlist and orders come with you to every device." },
+  choices: { title: "Who is at the door?", intro: "Sign in to see your orders, and to find your cart and saved things on every device." },
+  "sign-in": { title: "Sign in with email", intro: "Your cart, saved things and orders come with you to every device." },
+  register: { title: "Make yourself at home", intro: "Your cart, saved things and orders come with you to every device." },
 };
 
 export function SignIn() {
@@ -71,7 +71,7 @@ function SignInView({ outcome }: { outcome: Outcome }) {
 
   return (
     <div className="w-full max-w-[25rem]">
-      <h1 className="text-[2.5rem] font-bold leading-[1.05] sm:text-5xl">{title}</h1>
+      <h1 className="text-[2.625rem] font-bold leading-none tracking-[-0.03em] sm:text-5xl">{title}</h1>
       <p className="mt-3 text-[1.0625rem] leading-relaxed text-muted">{intro}</p>
       <div className="mt-7">
         {view === "choices" ? (

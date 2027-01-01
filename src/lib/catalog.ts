@@ -21,21 +21,19 @@ export type Catalog<P extends Product = Product> = { categories: Category[]; pro
  */
 export const LOW_STOCK = 15;
 
-/** How many products the home page and the shop show at once. */
-export const pageSize = { "/": 6, "/shop": 12 } as const;
+/** How many products the shop shows at once. */
+export const PAGE_SIZE = 12;
 
 export const tags = [
-  { id: "new", name: "New Arrivals" },
-  { id: "best", name: "Best Sellers" },
-  { id: "sale", name: "On Sale" },
+  { id: "new", name: "Just in" },
+  { id: "sale", name: "Reduced" },
 ] as const;
 
 export const sorts = [
   { id: "featured", name: "Featured" },
   { id: "price-asc", name: "Price: low to high" },
   { id: "price-desc", name: "Price: high to low" },
-  { id: "rating", name: "Highest rated" },
-  { id: "reviews", name: "Most reviewed" },
+  { id: "name", name: "Name: A to Z" },
 ] as const;
 
 export const priceBands = [
@@ -44,8 +42,6 @@ export const priceBands = [
   { id: "50-100", name: "$50 to $100", min: 50, max: 100 },
   { id: "over-100", name: "Over $100", min: 100, max: Infinity },
 ] as const;
-
-export const ratingSteps = [4.8, 4.6, 4.4] as const;
 
 export type TagId = (typeof tags)[number]["id"];
 export type SortId = (typeof sorts)[number]["id"];
@@ -57,7 +53,6 @@ export type Filters = {
   q: string;
   sort: SortId;
   price?: PriceId;
-  rating?: number;
   page: number;
 };
 
@@ -72,29 +67,27 @@ export function parseFilters(
     options.find((option) => option.id === params.get(name))?.id;
   const page = Number(params.get("page"));
   return {
-    category: pick("category", categories),
+    category: pick("room", categories),
     tag: pick("tag", tags),
     q: (params.get("q") ?? "").trim(),
     sort: pick("sort", sorts) ?? "featured",
     price: pick("price", priceBands),
-    rating: ratingSteps.find((step) => String(step) === params.get("rating")),
     page: Number.isInteger(page) && page > 0 ? page : 1,
   };
 }
 
 /** Builds a link with some filters changed. Any change other than the page returns to page 1. */
-export function filterHref(path: string, filters: Filters, change: Partial<Filters>) {
+export function filterHref(filters: Filters, change: Partial<Filters>) {
   const next = { ...filters, page: 1, ...change };
   const params = new URLSearchParams();
   if (next.q) params.set("q", next.q);
-  if (next.category) params.set("category", next.category);
+  if (next.category) params.set("room", next.category);
   if (next.tag) params.set("tag", next.tag);
   if (next.price) params.set("price", next.price);
-  if (next.rating) params.set("rating", String(next.rating));
   if (next.sort !== "featured") params.set("sort", next.sort);
   if (next.page > 1) params.set("page", String(next.page));
   const query = params.toString();
-  return query ? `${path}?${query}` : path;
+  return query ? `/shop?${query}` : "/shop";
 }
 
 export const categoryName = (categories: Category[], id: string) =>
@@ -104,7 +97,6 @@ export const isOnSale = (product: Product) => product.compareAt !== null;
 
 const inTag: Record<TagId, (product: Product) => boolean> = {
   new: (product) => product.isNew,
-  best: (product) => product.bestSeller,
   sale: isOnSale,
 };
 
@@ -128,8 +120,7 @@ export function searchProducts({ categories, products }: Catalog, query: string)
 const sorters: Record<Exclude<SortId, "featured">, (a: Product, b: Product) => number> = {
   "price-asc": (a, b) => a.price - b.price,
   "price-desc": (a, b) => b.price - a.price,
-  rating: (a, b) => b.rating - a.rating || b.reviews - a.reviews,
-  reviews: (a, b) => b.reviews - a.reviews,
+  name: (a, b) => a.name.localeCompare(b.name),
 };
 
 export function filterProducts(catalog: Catalog, filters: Filters): Product[] {
@@ -138,8 +129,7 @@ export function filterProducts(catalog: Catalog, filters: Filters): Product[] {
     (product) =>
       (!filters.category || product.category === filters.category) &&
       (!filters.tag || inTag[filters.tag](product)) &&
-      (!band || (product.price >= band.min && product.price < band.max)) &&
-      (!filters.rating || product.rating >= filters.rating),
+      (!band || (product.price >= band.min && product.price < band.max)),
   );
   return filters.sort === "featured" ? found : found.toSorted(sorters[filters.sort]);
 }
@@ -167,12 +157,13 @@ export function pageList(current: number, count: number): (number | "gap")[] {
 export const getProducts = (products: Product[], slugs: string[]) =>
   slugs.flatMap((slug) => products.find((product) => product.slug === slug) ?? []);
 
-/** Same category first, then whatever sells best elsewhere. */
-export function relatedProducts(products: Product[], product: Product, count = 8) {
-  const others = products.filter(({ slug }) => slug !== product.slug);
-  const same = others.filter(({ category }) => category === product.category);
-  const rest = others
-    .filter(({ category }) => category !== product.category)
-    .sort((a, b) => b.reviews - a.reviews);
-  return [...same, ...rest].slice(0, count);
+/** Other products from the same room. */
+export const roommates = (products: Product[], product: Product, count = 4) =>
+  products.filter(({ slug, category }) => category === product.category && slug !== product.slug).slice(0, count);
+
+/** How many products there are in every room. */
+export function countByCategory(products: Product[]) {
+  const counts: Record<string, number> = {};
+  for (const { category } of products) counts[category] = (counts[category] ?? 0) + 1;
+  return counts;
 }

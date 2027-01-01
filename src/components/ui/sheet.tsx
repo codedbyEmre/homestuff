@@ -16,9 +16,9 @@ type Props = {
 };
 
 const body = {
-  left: "absolute inset-y-0 left-0 w-[min(22rem,88vw)] rounded-r-panel",
-  right: "absolute inset-y-0 right-0 w-full sm:w-[27rem] sm:rounded-l-panel",
-  top: "mx-auto mt-3 w-[min(44rem,calc(100%-1.5rem))] max-h-[calc(100dvh-1.5rem)] rounded-panel sm:mt-16",
+  left: "absolute inset-y-0 left-0 w-[min(22rem,88vw)]",
+  right: "absolute inset-y-0 right-0 w-full sm:w-[27rem]",
+  top: "mx-auto mt-3 w-[min(44rem,calc(100%-1.5rem))] max-h-[calc(100dvh-1.5rem)] sm:mt-16",
 };
 
 /** Panel over the page. A native dialog, so focus trapping and Escape come from the browser. */
@@ -49,7 +49,7 @@ export function Sheet({ open, onClose, side, title, children, keepOpenOnLink }: 
         else if (!keepOpenOnLink && target.closest("a")) onClose();
       }}
     >
-      <div className={cx("sheet-body flex flex-col overflow-hidden bg-panel text-ink", body[side])}>
+      <div className={cx("sheet-body flex flex-col overflow-hidden bg-page text-ink", body[side])}>
         {side !== "top" && (
           <div className="flex items-center justify-between border-b border-line py-3 pl-6 pr-3">
             <h2 className="text-xl font-bold">{title}</h2>

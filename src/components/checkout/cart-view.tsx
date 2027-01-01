@@ -13,18 +13,18 @@ export function CartView() {
   const promo = usePromo();
 
   if (!hydrated || status === "loading") {
-    return <div className="min-h-[24rem] rounded-panel bg-panel" aria-busy="true" />;
+    return <div className="min-h-[24rem] bg-page" aria-busy="true" />;
   }
   if (status === "failed") {
     return (
-      <div className="rounded-panel bg-panel px-6">
+      <div className="walled">
         <CatalogNotice status={status} />
       </div>
     );
   }
   if (lines.length === 0) {
     return (
-      <div className="rounded-panel bg-panel px-6">
+      <div className="walled">
         <EmptyCart />
       </div>
     );
@@ -35,17 +35,17 @@ export function CartView() {
     { percentOff: promo?.percent },
   );
   return (
-    <div className="grid items-start gap-5 lg:grid-cols-[1fr_24rem]">
-      <div className="rounded-panel bg-panel p-5 sm:p-8">
+    <div className="grid items-start gap-10 lg:grid-cols-[1fr_24rem] lg:gap-16">
+      <div className="walled pt-6">
         <CartLines lines={lines} />
       </div>
-      <aside aria-label="Order summary" className="grid gap-5 rounded-panel bg-panel p-5 sm:p-7 lg:sticky lg:top-24">
-        <h2 className="text-xl font-bold">Order Summary</h2>
+      <aside aria-label="Order summary" className="grid gap-5 bg-plaster p-5 sm:p-7 lg:sticky lg:top-24">
+        <h2 className="text-xl font-bold">Order summary</h2>
         <FreeShippingBar remaining={totals.untilFreeShipping} total={FREE_SHIPPING_FROM} />
         <PromoField />
         <TotalRows totals={totals} />
         <Link href="/checkout" className="btn btn-solid min-h-12">
-          Go to Checkout
+          Go to checkout
         </Link>
         <Link href="/shop" className="link text-center text-[0.9375rem]">
           Keep shopping

@@ -1,6 +1,5 @@
 "use client";
 
-import { Check } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { messageOf } from "@/lib/api";
@@ -12,10 +11,10 @@ import { OrderDetails } from "./order-card";
 
 function Message({ title, children, actions }: { title: string; children: ReactNode; actions: ReactNode }) {
   return (
-    <div className="rounded-panel bg-panel px-6 py-16 text-center" role="status">
+    <div className="walled py-12" role="status">
       <h1 className="text-3xl font-bold sm:text-4xl">{title}</h1>
-      <p className="mx-auto mt-3 max-w-[52ch] text-muted">{children}</p>
-      <div className="mt-6 flex flex-wrap justify-center gap-3">{actions}</div>
+      <p className="mt-3 max-w-[52ch] text-muted">{children}</p>
+      <div className="mt-6 flex flex-wrap gap-3">{actions}</div>
     </div>
   );
 }
@@ -66,7 +65,7 @@ export function Confirmation() {
 
   if (!hydrated || (pending && !outcome)) {
     return (
-      <div className="grid min-h-[28rem] place-items-center rounded-panel bg-panel text-muted" aria-busy="true">
+      <div className="grid min-h-[28rem] place-items-center bg-page text-muted" aria-busy="true">
         {hydrated && <p role="status">Checking your payment</p>}
       </div>
     );
@@ -78,10 +77,10 @@ export function Confirmation() {
         actions={
           <>
             <Link href="/checkout" className="btn btn-solid">
-              Back to Checkout
+              Back to checkout
             </Link>
             <Link href="/cart" className="btn btn-line">
-              View Cart
+              View cart
             </Link>
           </>
         }
@@ -99,11 +98,11 @@ export function Confirmation() {
           <>
             {outcome.kind === "waiting" && outcome.order.paymentUrl && (
               <a href={outcome.order.paymentUrl} className="btn btn-solid">
-                Go to Payment
+                Go to payment
               </a>
             )}
             <button type="button" onClick={checkAgain} className="btn btn-line">
-              Check Again
+              Check again
             </button>
           </>
         }
@@ -120,7 +119,7 @@ export function Confirmation() {
         title="No order yet"
         actions={
           <Link href="/shop" className="btn btn-solid">
-            Shop All Products
+            Look around
           </Link>
         }
       >
@@ -129,11 +128,8 @@ export function Confirmation() {
     );
   }
   return (
-    <div className="rounded-panel bg-panel p-5 sm:p-10">
-      <span className="grid size-14 place-items-center rounded-full bg-leaf">
-        <Check className="size-7 text-forest" strokeWidth={2.5} aria-hidden="true" />
-      </span>
-      <h1 className="mt-5 text-4xl font-bold sm:text-5xl">Thank you, {order.firstName}</h1>
+    <div className="walled pt-8">
+      <h1 className="text-5xl font-bold leading-none tracking-[-0.035em] sm:text-7xl">Thank you, {order.firstName}</h1>
       <p className="mt-3 max-w-[56ch] text-lg text-muted">
         Order <strong className="text-ink">{order.number}</strong> {howPaid(order)}
       </p>
@@ -142,10 +138,10 @@ export function Confirmation() {
       </div>
       <div className="mt-9 flex flex-wrap gap-3">
         <Link href="/shop" className="btn btn-solid">
-          Keep Shopping
+          Keep shopping
         </Link>
         <Link href="/account" className="btn btn-line">
-          See All Orders
+          See all orders
         </Link>
       </div>
     </div>

@@ -4,8 +4,8 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Photo } from "@/components/ui/photo";
 
 export const metadata: Metadata = {
-  title: "Our Story",
-  description: "How HomeStuff chooses what to sell, and what it leaves out.",
+  title: "How we choose",
+  description: "How Antre chooses what to sell, and what it leaves out.",
 };
 
 const rules = [
@@ -26,12 +26,12 @@ const rules = [
 export default function AboutPage() {
   return (
     <>
-      <PageHeader title="Our Story">
-        HomeStuff started with a drawer full of gadgets nobody used, and a question: which of these would we buy again?
+      <PageHeader title="How we choose">
+        Antre started with a drawer full of gadgets nobody used, and a question: which of these would we buy again?
       </PageHeader>
       <div className="shell">
-        <div className="relative aspect-3/2 overflow-hidden rounded-panel bg-stone sm:aspect-5/2">
-          <Photo name="livingBright" alt="A bright living room with a grey sofa, green armchairs and a tall palm" eager sizes="(min-width: 1376px) 1296px, 94vw" />
+        <div className="relative aspect-3/2 overflow-hidden bg-plaster sm:aspect-5/2">
+          <Photo name="livingThrow" focus={[0.5, 0.62]} alt="A sofa with a knitted throw, a low lamp and a sleeping dog" eager sizes="(min-width: 1376px) 1296px, 94vw" />
         </div>
         <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
           <h2 className="text-3xl font-bold leading-[1.12] sm:text-4xl">Most of what was in that drawer had been a good idea once</h2>
@@ -46,7 +46,7 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-        <ul className="mt-12 grid gap-8 rounded-panel bg-panel p-6 sm:p-10 md:grid-cols-3">
+        <ul className="walled mt-14 grid gap-8 pt-8 md:grid-cols-3 lg:gap-12">
           {rules.map(({ title, text }) => (
             <li key={title}>
               <h3 className="text-xl font-bold">{title}</h3>
@@ -55,7 +55,7 @@ export default function AboutPage() {
           ))}
         </ul>
         <Link href="/collections" className="btn btn-solid mt-8">
-          See the Collections
+          See the sets
         </Link>
       </div>
     </>

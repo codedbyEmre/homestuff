@@ -6,7 +6,7 @@ import { isEmail, textOf } from "@/lib/checkout";
 
 type Problems = { name?: string; email?: string; message?: string };
 
-/** The API accepts the same list (api/HomeStuff.Api/Contact/ContactEndpoints.cs). */
+/** The API accepts the same list (api/Antre.Api/Contact/ContactEndpoints.cs). */
 const topics = ["An order", "A return", "A product question", "Something else"];
 
 export function ContactForm() {

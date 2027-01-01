@@ -3,8 +3,8 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Photo } from "@/components/ui/photo";
 
 export const metadata: Metadata = {
-  title: "Sustainability",
-  description: "What HomeStuff does about packaging, repairs and old devices.",
+  title: "Repairs and packaging",
+  description: "What Antre does about packaging, repairs and old devices.",
 };
 
 const parts = [
@@ -29,12 +29,12 @@ const parts = [
 export default function SustainabilityPage() {
   return (
     <>
-      <PageHeader title="Sustainability">The most sustainable product is the one you do not have to replace.</PageHeader>
+      <PageHeader title="Repairs and packaging">The most sustainable product is the one you do not have to replace.</PageHeader>
       <div className="shell grid items-start gap-6 lg:grid-cols-[1fr_1.25fr] lg:gap-10">
-        <div className="relative aspect-3/2 overflow-hidden rounded-panel bg-stone lg:sticky lg:top-24 lg:aspect-4/5">
+        <div className="relative aspect-3/2 overflow-hidden bg-plaster lg:sticky lg:top-24 lg:aspect-4/5">
           <Photo name="monstera" alt="A monstera in a pot against a pale wall" eager sizes="(min-width: 1024px) 42vw, 94vw" />
         </div>
-        <dl className="divide-y divide-line rounded-panel bg-panel px-6 sm:px-10">
+        <dl className="walled divide-y divide-line">
           {parts.map(({ title, text }) => (
             <div key={title} className="py-8">
               <dt className="text-2xl font-bold tracking-[-0.022em]">{title}</dt>

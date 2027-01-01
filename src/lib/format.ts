@@ -2,9 +2,8 @@ const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" 
 
 export const formatPrice = (value: number) => usd.format(value);
 
-/** 2100 becomes "2.1k", 980 stays "980". */
-export const formatCount = (value: number) =>
-  value < 1000 ? String(value) : `${(value / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+/** For price tags: $27 instead of $27.00. Sums in the cart keep their cents, so that they line up. */
+export const formatTag = (value: number) => usd.format(value).replace(".00", "");
 
 export const plural = (count: number, one: string, many = `${one}s`) =>
   `${count} ${count === 1 ? one : many}`;

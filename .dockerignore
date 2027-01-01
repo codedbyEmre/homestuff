@@ -4,4 +4,4 @@ node_modules
 .env*
 # Only the products the pages are first built with.
 api
-!api/HomeStuff.Api/Data/Seed/catalog.json
+!api/Antre.Api/Data/Seed/catalog.json

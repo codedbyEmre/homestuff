@@ -1,8 +1,7 @@
 "use client";
 
-import { Check, Copy, Send } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { Photo } from "@/components/ui/photo";
 import { api, messageOf } from "@/lib/api";
 import type { PromoView } from "@/lib/api-types";
 import { isEmail, textOf } from "@/lib/checkout";
@@ -43,36 +42,19 @@ export function Newsletter() {
   }
 
   return (
-    <section aria-labelledby="newsletter-title" className="shell mt-10">
-      <div className="relative isolate grid overflow-hidden rounded-panel bg-linear-to-r from-[#86a27c] via-[#5f7f59] to-[#48663f] text-white md:grid-cols-[11rem_1fr] lg:grid-cols-[15rem_1fr_1.35fr] lg:items-center">
-        <div className="relative hidden self-stretch md:row-span-2 md:block lg:row-span-1">
-          <Photo
-            name="pilea"
-            alt=""
-            sizes="240px"
-            focus={[0.5, 0.62]}
-            ratio="1:1"
-            className="mix-blend-multiply [mask-image:linear-gradient(to_right,#000_70%,transparent)]"
-          />
-        </div>
-        <h2
-          id="newsletter-title"
-          className="px-6 pt-8 text-3xl font-bold leading-[1.12] sm:text-4xl md:pl-8 lg:py-10"
-        >
-          Get {WELCOME_PERCENT}% Off
-          <br />
-          Your First Order
+    <section aria-labelledby="newsletter-title" className="shell mt-20 lg:mt-28">
+      <div className="grid gap-x-12 gap-y-6 rounded-tr-[clamp(4rem,14vw,12rem)] bg-lamp px-6 py-10 sm:px-10 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:px-14 lg:py-16">
+        <h2 id="newsletter-title" className="max-w-[15ch] text-4xl font-bold leading-none tracking-[-0.03em] sm:text-5xl lg:text-6xl">
+          Leave a light on for us
         </h2>
-        <div className="px-6 pb-8 pt-5 md:pl-8 lg:my-7 lg:border-l lg:border-white/35 lg:py-2 lg:pl-9 lg:pr-10">
+        <div className="lg:pr-20">
           {done ? (
-            <div role="status" className="flex flex-wrap items-center gap-3">
-              <p className="w-full text-lg">
-                You are on the list.{promo && " Use this code at checkout:"}
-              </p>
+            <div role="status">
+              <p className="text-lg">You are on the list.{promo && " Use this code at checkout:"}</p>
               {promo && (
                 <button
                   type="button"
-                  className="btn bg-white text-forest hover:bg-leaf-soft"
+                  className="btn mt-3 bg-wall text-white hover:bg-wall-deep"
                   onClick={async () => {
                     setPromo(promo);
                     try {
@@ -91,38 +73,41 @@ export function Newsletter() {
             </div>
           ) : (
             <form noValidate onSubmit={submit}>
-              <div className="flex rounded-full bg-white p-1.5 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-white">
+              <p className="max-w-[42ch] text-lg leading-snug">
+                One letter a month about what is new in which room, and {WELCOME_PERCENT}% off your first order.
+              </p>
+              <div className="mt-5 flex gap-2 max-sm:flex-col">
                 <input
                   type="email"
                   name="email"
                   autoComplete="email"
-                  placeholder="Enter your email"
+                  placeholder="name@example.com"
                   aria-label="Email address"
                   aria-invalid={problem?.field === "email"}
                   aria-describedby={problem ? "newsletter-problem" : undefined}
-                  className="min-w-0 flex-1 rounded-full bg-transparent px-4 text-ink outline-none placeholder:text-[#6a6f65]"
+                  className="h-12 min-w-0 flex-1 bg-page px-4 outline-none placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wall max-sm:flex-none max-sm:text-base"
                 />
-                <button type="submit" className="btn btn-solid px-6" aria-label="Subscribe" disabled={busy}>
-                  <Send className="size-5" aria-hidden="true" />
+                <button type="submit" className="btn min-h-12 bg-wall text-white hover:bg-wall-deep" disabled={busy}>
+                  Send me the code
                 </button>
               </div>
-              <label className="mt-3 flex min-h-8 w-fit items-start gap-2.5 text-[0.9375rem] leading-snug">
+              <label className="mt-4 flex min-h-8 w-fit items-start gap-2.5 leading-snug">
                 <span className="relative mt-px size-5 shrink-0">
                   <input
                     type="checkbox"
                     name="consent"
-                    className="peer size-5 appearance-none rounded-md border border-white bg-white/15 checked:bg-white focus-visible:outline-white"
+                    className="peer size-5 appearance-none border-2 border-wall bg-page checked:bg-wall"
                   />
                   <Check
                     strokeWidth={3}
-                    className="pointer-events-none absolute inset-0.5 size-4 text-forest opacity-0 peer-checked:opacity-100"
+                    className="pointer-events-none absolute inset-0.5 size-4 text-white opacity-0 peer-checked:opacity-100"
                     aria-hidden="true"
                   />
                 </span>
-                Subscribe to get exclusive deals, new arrivals and more.
+                Yes, write to me. I can stop it in every letter.
               </label>
               {problem && (
-                <p id="newsletter-problem" role="alert" className="mt-2 w-fit rounded-lg bg-white px-3 py-1.5 text-sm font-medium text-rust">
+                <p id="newsletter-problem" role="alert" className="mt-3 w-fit bg-page px-3 py-1.5 font-medium text-rust">
                   {problem.text}
                 </p>
               )}

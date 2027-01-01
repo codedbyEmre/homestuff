@@ -1,7 +1,7 @@
 import type { ShippingMethod } from "@/lib/api-types";
 
 /**
- * Shows what an order will cost. The API has the final word (api/HomeStuff.Api/Checkout/Pricing.cs)
+ * Shows what an order will cost. The API has the final word (api/Antre.Api/Checkout/Pricing.cs)
  * and refuses an order whose total differs, so a change here belongs there too.
  */
 

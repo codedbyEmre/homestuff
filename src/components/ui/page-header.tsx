@@ -11,7 +11,7 @@ export function Breadcrumbs({ trail }: { trail: { name: string; href?: string }[
           <li key={name} className="flex shrink-0 items-center gap-1.5 last:min-w-0 last:shrink">
             {index > 0 && <ChevronRight className="size-3.5 shrink-0" aria-hidden="true" />}
             {href ? (
-              <Link href={href} className="hover:text-forest hover:underline">
+              <Link href={href} className="hover:text-wall hover:underline">
                 {name}
               </Link>
             ) : (
@@ -28,9 +28,9 @@ export function Breadcrumbs({ trail }: { trail: { name: string; href?: string }[
 
 export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <header className="shell pb-7 pt-9 sm:pb-9 sm:pt-12">
-      <h1 className="text-4xl font-bold leading-[1.08] sm:text-5xl">{title}</h1>
-      {children && <div className="mt-3 max-w-[60ch] text-lg leading-relaxed text-muted">{children}</div>}
+    <header className="shell pb-8 pt-10 sm:pb-12 sm:pt-14">
+      <h1 className="text-5xl font-bold leading-[0.98] tracking-[-0.035em] sm:text-7xl">{title}</h1>
+      {children && <div className="mt-4 max-w-[56ch] text-lg leading-relaxed text-muted">{children}</div>}
     </header>
   );
 }

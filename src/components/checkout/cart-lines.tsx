@@ -17,7 +17,7 @@ export function CartLines({ lines }: { lines: CartLine[] }) {
           <li key={key} className="flex gap-4 py-4 first:pt-0">
             <Link
               href={`/products/${product.slug}`}
-              className="relative size-24 shrink-0 overflow-hidden rounded-2xl bg-stone"
+              className="relative size-24 shrink-0 overflow-hidden bg-plaster"
               tabIndex={-1}
               aria-hidden="true"
             >
@@ -74,11 +74,11 @@ export function CartLines({ lines }: { lines: CartLine[] }) {
 
 export function EmptyCart() {
   return (
-    <div className="py-14 text-center">
+    <div className="py-12">
       <h2 className="text-2xl font-bold">Your cart is empty</h2>
-      <p className="mx-auto mt-2 max-w-[36ch] text-muted">Add something you like and it will wait for you here.</p>
+      <p className="mt-2 max-w-[36ch] text-muted">Add something you like and it will wait for you here.</p>
       <Link href="/shop" className="btn btn-solid mt-5">
-        Shop All Products
+        Look around
       </Link>
     </div>
   );
@@ -87,7 +87,7 @@ export function EmptyCart() {
 export function FreeShippingBar({ remaining, total }: { remaining: number; total: number }) {
   const share = remaining === 0 ? 100 : Math.round((1 - remaining / total) * 100);
   return (
-    <div className="rounded-2xl bg-leaf-soft px-4 py-3 text-[0.9375rem]">
+    <div className="border-l-6 border-lamp pl-3.5">
       <p>
         {remaining === 0 ? (
           "Standard shipping is free on this order."
@@ -97,8 +97,8 @@ export function FreeShippingBar({ remaining, total }: { remaining: number; total
           </>
         )}
       </p>
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white" aria-hidden="true">
-        <div className="h-full rounded-full bg-forest transition-[width] duration-300" style={{ width: `${share}%` }} />
+      <div className="mt-2 h-1.5 overflow-hidden bg-line" aria-hidden="true">
+        <div className="h-full bg-wall transition-[width] duration-300" style={{ width: `${share}%` }} />
       </div>
     </div>
   );

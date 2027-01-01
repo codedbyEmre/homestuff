@@ -1,65 +1,53 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
-import { socials } from "@/components/ui/social-icons";
+import { moreLinks, roomHref, rooms } from "@/data/rooms";
 
 const columns = [
-  {
-    title: "Shop",
-    links: [
-      { name: "All Products", href: "/shop" },
-      { name: "New Arrivals", href: "/shop?tag=new" },
-      { name: "Best Sellers", href: "/shop?tag=best" },
-      { name: "Deals", href: "/deals" },
-    ],
-  },
+  { title: "Rooms", links: rooms.map(({ id, name }) => ({ name, href: roomHref(id) })) },
+  { title: "Shop", links: moreLinks },
   {
     title: "Help",
     links: [
       { name: "Shipping", href: "/help/shipping" },
       { name: "Returns", href: "/help/returns" },
-      { name: "FAQ", href: "/help/faq" },
-      { name: "Contact Us", href: "/contact" },
+      { name: "Common questions", href: "/help/faq" },
+      { name: "Write to us", href: "/contact" },
     ],
   },
   {
-    title: "About",
+    title: "Antre",
     links: [
-      { name: "Our Story", href: "/about" },
-      { name: "Blog", href: "/blog" },
-      { name: "Sustainability", href: "/sustainability" },
-      { name: "Careers", href: "/careers" },
+      { name: "How we choose", href: "/about" },
+      { name: "Repairs and packaging", href: "/sustainability" },
+      { name: "Jobs", href: "/careers" },
     ],
   },
 ];
 
 const legal = [
-  { name: "Terms of Service", href: "/legal/terms" },
-  { name: "Privacy Policy", href: "/legal/privacy" },
+  { name: "Terms", href: "/legal/terms" },
+  { name: "Privacy", href: "/legal/privacy" },
   { name: "Cookies", href: "/legal/cookies" },
 ];
 
 export function Footer() {
   return (
-    <footer className="shell mt-10 pb-6 max-lg:pb-10">
-      <div className="grid gap-10 pb-9 pt-2 sm:grid-cols-2 lg:grid-cols-[1.35fr_2.3fr_1fr] lg:gap-0">
-        <div className="lg:border-r lg:border-line">
-          <Logo />
-          <p className="mt-3 max-w-[24ch] text-muted">Smart products for a more comfortable home.</p>
+    <footer className="mt-20 bg-wall text-white max-lg:pb-20 lg:mt-28">
+      <div className="shell grid gap-12 pb-10 pt-14 lg:grid-cols-[1fr_2.2fr] lg:gap-16 lg:pt-20">
+        <div>
+          <Logo className="text-5xl lg:text-6xl" />
+          <p className="mt-6 max-w-[34ch] text-white/80">
+            “Antre” is Turkish for the small hall behind the front door. Everything in the shop starts from there.
+          </p>
         </div>
-        <nav
-          aria-label="Footer"
-          className="grid grid-cols-2 gap-x-4 gap-y-8 max-lg:order-last min-[22.5rem]:grid-cols-3 sm:col-span-2 sm:gap-8 lg:col-span-1 lg:border-r lg:border-line lg:px-12"
-        >
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-4">
           {columns.map(({ title, links }) => (
             <div key={title}>
-              <h2 className="font-bold">{title}</h2>
+              <h2 className="text-lg font-bold">{title}</h2>
               <ul className="mt-2">
                 {links.map(({ name, href }) => (
                   <li key={href}>
-                    <Link
-                      href={href}
-                      className="inline-block py-1 text-[0.9375rem] text-muted hover:text-forest hover:underline pointer-coarse:py-2"
-                    >
+                    <Link href={href} className="inline-block py-1 text-white/80 hover:text-lamp pointer-coarse:py-2">
                       {name}
                     </Link>
                   </li>
@@ -68,33 +56,13 @@ export function Footer() {
             </div>
           ))}
         </nav>
-        <div className="lg:pl-12">
-          <h2 className="font-bold">Follow Us</h2>
-          <ul className="mt-3 flex gap-3">
-            {socials.map(({ name, href, icon }) => (
-              <li key={name}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={name}
-                  className="grid size-11 place-items-center rounded-full bg-forest text-white transition-colors hover:bg-forest-deep"
-                >
-                  <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
-                    {icon}
-                  </svg>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
-      <div className="flex flex-col gap-3 border-t border-line pt-5 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>© 2026 HomeStuff. All Rights Reserved.</p>
-        <ul className="flex flex-wrap gap-x-8 gap-y-1">
+      <div className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-2 pb-8 text-sm text-white/80">
+        <p>© 2027 Antre. A demo shop: nothing here is really for sale.</p>
+        <ul className="flex gap-x-6">
           {legal.map(({ name, href }) => (
             <li key={href}>
-              <Link href={href} className="inline-block py-1 hover:text-forest hover:underline">
+              <Link href={href} className="inline-block py-1 hover:text-lamp">
                 {name}
               </Link>
             </li>

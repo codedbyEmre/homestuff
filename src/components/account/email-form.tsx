@@ -84,7 +84,7 @@ export function EmailForm({ isNew }: { isNew: boolean }) {
         </p>
       )}
       <button type="submit" className="btn btn-solid mt-1 min-h-12 text-base sm:col-span-2" disabled={busy}>
-        {isNew ? "Create Account" : "Sign In"}
+        {isNew ? "Create account" : "Sign in"}
       </button>
     </form>
   );

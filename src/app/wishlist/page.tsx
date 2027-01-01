@@ -3,13 +3,13 @@ import Link from "next/link";
 import { WishlistView } from "@/components/account/wishlist-view";
 import { PageHeader } from "@/components/ui/page-header";
 
-export const metadata: Metadata = { title: "Wishlist" };
+export const metadata: Metadata = { title: "Saved" };
 
 export default function Page() {
   return (
     <>
-      <PageHeader title="Wishlist">
-        Products you saved.{" "}
+      <PageHeader title="Saved">
+        What you kept for later.{" "}
         <Link href="/sign-in" className="link">
           Sign in
         </Link>{" "}

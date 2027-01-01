@@ -15,7 +15,7 @@ export function Toaster() {
     return () => clearTimeout(timer);
   }, [id]);
 
-  const action = "shrink-0 rounded-full px-3 py-2 font-semibold text-leaf hover:bg-white/10";
+  const action = "door shrink-0 px-3 py-2 font-semibold text-lamp hover:bg-white/10";
   return (
     <div
       role="status"
@@ -24,9 +24,9 @@ export function Toaster() {
       {toast && (
         <div
           key={toast.id}
-          className="pointer-events-auto flex max-w-full items-center gap-3 rounded-full bg-ink py-2 pl-4 pr-2 text-[0.9375rem] text-white shadow-float transition duration-200 starting:translate-y-3 starting:opacity-0"
+          className="pointer-events-auto flex max-w-full items-center gap-3 door bg-ink py-2 pl-4 pr-2 text-[0.9375rem] text-white shadow-float transition duration-200 starting:translate-y-3 starting:opacity-0"
         >
-          <Check className="size-4 shrink-0 text-leaf" aria-hidden="true" />
+          <Check className="size-4 shrink-0 text-lamp" aria-hidden="true" />
           <span className="truncate py-1.5 pr-2">{toast.text}</span>
           {toast.action?.href && (
             <Link href={toast.action.href} className={action} onClick={() => dismissToast(toast.id)}>

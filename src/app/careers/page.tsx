@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/page-header";
 
-export const metadata: Metadata = { title: "Careers", description: "Open roles at HomeStuff." };
+export const metadata: Metadata = { title: "Jobs", description: "Open roles at Antre." };
 
 const roles = [
   { title: "Product Tester", place: "Remote", hours: "Part time", text: "Live with new products for a month and write down everything that annoys you." },
@@ -13,9 +13,9 @@ const roles = [
 export default function CareersPage() {
   return (
     <>
-      <PageHeader title="Careers">We are a small team, and we hire slowly. These roles are open now.</PageHeader>
+      <PageHeader title="Jobs">We are a small team, and we hire slowly. These roles are open now.</PageHeader>
       <div className="shell">
-        <ul className="divide-y divide-line rounded-panel bg-panel px-6 sm:px-10">
+        <ul className="walled divide-y divide-line">
           {roles.map(({ title, place, hours, text }) => (
             <li key={title} className="grid gap-4 py-7 md:grid-cols-[1fr_auto] md:items-center">
               <div>
@@ -26,7 +26,7 @@ export default function CareersPage() {
                 <p className="mt-2 max-w-[58ch] text-muted">{text}</p>
               </div>
               <Link href="/contact" className="btn btn-line justify-self-start" aria-label={`Ask about ${title}`}>
-                Ask About This Role
+                Ask about this job
               </Link>
             </li>
           ))}

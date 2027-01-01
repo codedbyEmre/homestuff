@@ -1,5 +1,5 @@
 import type { Product } from "@/lib/catalog";
-import { cx, formatPrice } from "@/lib/format";
+import { cx, formatTag } from "@/lib/format";
 
 export function Price({
   product,
@@ -9,15 +9,15 @@ export function Price({
   className?: string;
 }) {
   return (
-    <p className={cx("flex flex-wrap items-baseline gap-x-2 font-bold", className)}>
-      <span>
+    <p className={cx("flex flex-wrap items-baseline gap-x-2 tabular-nums", className)}>
+      <span className={cx(product.compareAt !== null && "bg-lamp px-1.5 font-semibold")}>
         {product.compareAt && <span className="sr-only">Now </span>}
-        {formatPrice(product.price)}
+        {formatTag(product.price)}
       </span>
       {product.compareAt && (
-        <s className="text-[0.75em] font-normal text-muted">
+        <s className="text-[0.9em] text-muted">
           <span className="sr-only">Was </span>
-          {formatPrice(product.compareAt)}
+          {formatTag(product.compareAt)}
         </s>
       )}
     </p>

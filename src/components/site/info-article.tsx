@@ -9,7 +9,7 @@ export function InfoArticle({ page, children }: { page: InfoPage; children?: Rea
         <p>{page.intro}</p>
       </PageHeader>
       <div className="shell">
-        <div className="prose rounded-panel bg-panel p-6 leading-relaxed sm:p-10 [&>section:first-child>h2]:mt-0 [&>section]:max-w-[42rem]">
+        <div className="prose walled pt-8 leading-relaxed [&>section:first-child>h2]:mt-0 [&>section]:max-w-[42rem]">
           {page.sections.map(({ heading, paragraphs, list }) => (
             <section key={heading}>
               <h2>{heading}</h2>

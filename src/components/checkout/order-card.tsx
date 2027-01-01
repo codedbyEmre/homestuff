@@ -47,7 +47,7 @@ export function OrderDetails({ order }: { order: OrderView }) {
           </div>
         </dl>
       </div>
-      <div className="h-fit rounded-card bg-card p-5">
+      <div className="h-fit bg-plaster p-5">
         <TotalRows totals={order.totals} />
       </div>
     </div>

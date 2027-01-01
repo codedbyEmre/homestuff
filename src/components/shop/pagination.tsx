@@ -20,9 +20,9 @@ export function Pagination({ current, count, href, onNavigate }: Props) {
         {name === "Next" && <ArrowRight className="size-4" aria-hidden="true" />}
       </>
     );
-    const style = "inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-[0.9375rem] font-medium";
+    const style = "inline-flex h-11 min-w-11 items-center justify-center gap-2 door px-3 text-[0.9375rem] font-medium";
     return enabled ? (
-      <Link href={href(page)} scroll={false} onClick={onNavigate} className={cx(style, "hover:bg-leaf-soft")}>
+      <Link href={href(page)} scroll={false} onClick={onNavigate} className={cx(style, "hover:bg-glow")}>
         {content}
       </Link>
     ) : (
@@ -50,8 +50,8 @@ export function Pagination({ current, count, href, onNavigate }: Props) {
                 aria-label={`Page ${page}`}
                 aria-current={page === current ? "page" : undefined}
                 className={cx(
-                  "grid h-10 min-w-10 place-items-center rounded-xl font-semibold tabular-nums",
-                  page === current ? "bg-leaf" : "hover:bg-leaf-soft",
+                  "grid h-10 min-w-10 place-items-center font-semibold tabular-nums",
+                  page === current ? "bg-lamp" : "hover:bg-glow",
                 )}
               >
                 {page}

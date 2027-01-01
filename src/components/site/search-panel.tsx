@@ -12,7 +12,7 @@ import { useCatalog } from "@/lib/catalog-client";
 import { formatPrice, plural } from "@/lib/format";
 import { usePanel } from "@/lib/store";
 
-const popular = ["headphones", "lamp", "charger", "glass jars", "camera", "keyboard"];
+const examples = ["lamp", "jars", "speaker", "plant", "charger", "basket"];
 
 export function SearchPanel() {
   const { open, close } = usePanel("search");
@@ -43,7 +43,7 @@ export function SearchPanel() {
           placeholder="What are you looking for?"
           aria-label="Search products"
           enterKeyHint="search"
-          className="min-w-0 flex-1 bg-transparent py-2 text-lg outline-none placeholder:text-[#767b71] [&::-webkit-search-cancel-button]:hidden"
+          className="min-w-0 flex-1 bg-transparent py-2 text-lg outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
         />
         <button type="button" className="icon-btn" onClick={close} aria-label="Close search">
           <X className="size-5" aria-hidden="true" />
@@ -55,14 +55,14 @@ export function SearchPanel() {
         </p>
         {!text && (
           <>
-            <h3 className="text-sm font-semibold text-muted">Popular searches</h3>
+            <h3 className="text-sm font-semibold text-muted">Try one of these</h3>
             <ul className="mt-3 flex flex-wrap gap-2">
-              {popular.map((term) => (
+              {examples.map((term) => (
                 <li key={term}>
                   <button
                     type="button"
                     onClick={() => setQuery(term)}
-                    className="rounded-full bg-leaf-soft px-4 py-2 text-[0.9375rem] font-medium hover:bg-leaf"
+                    className="door border border-edge px-4 py-2 font-medium hover:bg-lamp"
                   >
                     {term}
                   </button>
@@ -84,9 +84,9 @@ export function SearchPanel() {
                 <li key={product.slug}>
                   <Link
                     href={`/products/${product.slug}`}
-                    className="flex items-center gap-4 rounded-2xl p-2 hover:bg-leaf-soft"
+                    className="flex items-center gap-4 p-2 hover:bg-glow"
                   >
-                    <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-stone">
+                    <span className="relative size-14 shrink-0 overflow-hidden bg-plaster">
                       <Photo name={product.photo} focus={product.focus} zoom={product.zoom} ratio="1:1" alt="" sizes="56px" />
                     </span>
                     <span className="min-w-0 flex-1">

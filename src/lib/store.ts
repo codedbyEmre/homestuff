@@ -24,7 +24,7 @@ const isCart = (value: unknown): value is CartItem[] =>
       (item.qty as number) > 0,
   );
 
-export const cart = createStore<CartItem[]>([], "homestuff:cart", isCart);
+export const cart = createStore<CartItem[]>([], "antre:cart", isCart);
 
 export const lineKey = (item: Pick<CartItem, "slug" | "option">) => `${item.slug}|${item.option ?? ""}`;
 export const maxQty = (product: Product) => Math.min(MAX_QTY, product.stock);
@@ -71,7 +71,7 @@ export const clearCart = () => cart.set(() => []);
 
 const promo = createStore<PromoView | null>(
   null,
-  "homestuff:promo",
+  "antre:promo",
   (value): value is PromoView =>
     isObject(value) && typeof value.code === "string" && typeof value.percent === "number",
 );
@@ -83,7 +83,7 @@ export const setPromo = (value: PromoView | null) => promo.set(() => value);
 
 export const wishlist = createStore<string[]>(
   [],
-  "homestuff:wishlist",
+  "antre:wishlist",
   (value): value is string[] =>
     Array.isArray(value) && value.every((slug) => typeof slug === "string"),
 );
@@ -112,7 +112,7 @@ const isOrders = (value: unknown): value is OrderView[] =>
       isObject(order.totals),
   );
 
-const orders = createStore<OrderView[]>([], "homestuff:orders", isOrders);
+const orders = createStore<OrderView[]>([], "antre:orders", isOrders);
 
 export const useOrders = orders.use;
 export const saveOrder = (order: OrderView) =>
@@ -121,7 +121,7 @@ export const saveOrder = (order: OrderView) =>
 /** The id of an order whose card payment is under way, so this browser can ask how it ended. */
 export const pendingPayment = createStore<string | null>(
   null,
-  "homestuff:payment",
+  "antre:payment",
   (value): value is string => typeof value === "string",
 );
 
@@ -137,7 +137,7 @@ export function forgetEverything() {
 
 /* Open panels and messages. These last only for the current visit. */
 
-export type Panel = "cart" | "search" | "menu" | "filters" | null;
+export type Panel = "cart" | "search" | "menu" | null;
 
 const panel = createStore<Panel>(null);
 export const openPanel = (name: Panel) => {

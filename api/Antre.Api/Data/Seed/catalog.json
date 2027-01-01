@@ -1,0 +1,1922 @@
+{
+  "categories": [
+    {
+      "id": "living-room",
+      "name": "Living room"
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen"
+    },
+    {
+      "id": "study",
+      "name": "Study"
+    },
+    {
+      "id": "bedroom",
+      "name": "Bedroom"
+    },
+    {
+      "id": "balcony",
+      "name": "Balcony"
+    },
+    {
+      "id": "hall",
+      "name": "Hall"
+    }
+  ],
+  "products": [
+    {
+      "slug": "belt-drive-turntable",
+      "name": "Belt-Drive Turntable",
+      "category": "living-room",
+      "price": 189,
+      "compareAt": null,
+      "isNew": true,
+      "photo": "photo-1458560871784-56d23406c091",
+      "focus": [
+        0.6,
+        0.65
+      ],
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "A quiet belt-drive deck with the cartridge already fitted. Plug it in and put a record on.",
+      "features": [
+        "Built-in preamp for any speaker",
+        "Bluetooth output to headphones",
+        "Stops by itself at the end of a side"
+      ],
+      "specs": [
+        {
+          "label": "Speeds",
+          "value": "33⅓ and 45 rpm"
+        },
+        {
+          "label": "Outputs",
+          "value": "RCA, Bluetooth 5.0"
+        },
+        {
+          "label": "Platter",
+          "value": "Die-cast aluminum"
+        },
+        {
+          "label": "Size",
+          "value": "16.5 × 13.8 × 4.7 in"
+        }
+      ],
+      "stock": 8
+    },
+    {
+      "slug": "gooseneck-kettle",
+      "name": "Gooseneck Kettle",
+      "category": "kitchen",
+      "price": 98,
+      "compareAt": 120,
+      "isNew": false,
+      "photo": "photo-1650940925927-f4a30c930a4d",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "Set the exact temperature and pour exactly where you want. Made for coffee, just as good for green tea.",
+      "features": [
+        "Set any temperature from 104 to 212 °F",
+        "Holds the heat for 60 minutes",
+        "Balanced handle for a slow, steady pour"
+      ],
+      "specs": [
+        {
+          "label": "Capacity",
+          "value": "30 fl oz"
+        },
+        {
+          "label": "Power",
+          "value": "1,200 W"
+        },
+        {
+          "label": "Material",
+          "value": "Stainless steel, matte black"
+        },
+        {
+          "label": "Weight",
+          "value": "2.8 lb"
+        }
+      ],
+      "stock": 14
+    },
+    {
+      "slug": "wireless-keyboard",
+      "name": "Wireless Keyboard",
+      "category": "study",
+      "price": 60,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1541140532154-b024d705b90a",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "A slim, quiet keyboard that switches between your laptop, tablet and phone with one key.",
+      "features": [
+        "Pairs with three devices",
+        "Quiet scissor keys",
+        "Aluminum body"
+      ],
+      "specs": [
+        {
+          "label": "Battery",
+          "value": "3 months per charge"
+        },
+        {
+          "label": "Connection",
+          "value": "Bluetooth 5.1 or USB-C"
+        },
+        {
+          "label": "Size",
+          "value": "11 × 4.5 × 0.4 in"
+        },
+        {
+          "label": "Weight",
+          "value": "8.5 oz"
+        }
+      ],
+      "stock": 52
+    },
+    {
+      "slug": "mist-diffuser",
+      "name": "Mist Diffuser",
+      "category": "bedroom",
+      "price": 37,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1643907652089-88c92a94416c",
+      "focus": [
+        0.35,
+        0.5
+      ],
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "A stone-look diffuser that runs quietly through the night and switches off when the water is gone.",
+      "features": [
+        "Three mist timers: 1, 3 or 6 hours",
+        "Warm light you can dim or turn off",
+        "Wipes clean in under a minute"
+      ],
+      "specs": [
+        {
+          "label": "Tank",
+          "value": "6.8 fl oz"
+        },
+        {
+          "label": "Covers",
+          "value": "Up to 270 sq ft"
+        },
+        {
+          "label": "Noise",
+          "value": "Under 28 dB"
+        },
+        {
+          "label": "Size",
+          "value": "3.7 × 6.3 in"
+        }
+      ],
+      "stock": 57
+    },
+    {
+      "slug": "strap-speaker",
+      "name": "Strap Speaker",
+      "category": "balcony",
+      "price": 53,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1547052178-7f2c5a20c332",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "Fits in one hand, fills a kitchen, and survives a splash from the sink or the pool.",
+      "features": [
+        "Dustproof and waterproof",
+        "Pair two for stereo sound",
+        "Wrist strap included"
+      ],
+      "specs": [
+        {
+          "label": "Battery",
+          "value": "14 hours"
+        },
+        {
+          "label": "Output",
+          "value": "10 W"
+        },
+        {
+          "label": "Protection",
+          "value": "IP67"
+        },
+        {
+          "label": "Weight",
+          "value": "9.2 oz"
+        }
+      ],
+      "stock": 73
+    },
+    {
+      "slug": "robot-vacuum",
+      "name": "Robot Vacuum",
+      "category": "hall",
+      "price": 315,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1558317374-067fb5f30001",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "Maps your rooms on the first run, then cleans them on a schedule and goes back to its dock when it is done.",
+      "features": [
+        "Moves between hard floors and carpet by itself",
+        "No-go zones you draw in the app",
+        "Slim enough for most sofas at 3.2 inches tall"
+      ],
+      "specs": [
+        {
+          "label": "Runtime",
+          "value": "Up to 150 minutes"
+        },
+        {
+          "label": "Dust bin",
+          "value": "15 fl oz"
+        },
+        {
+          "label": "Noise",
+          "value": "58 dB in standard mode"
+        },
+        {
+          "label": "Works with",
+          "value": "Alexa, Google Home"
+        }
+      ],
+      "stock": 12
+    },
+    {
+      "slug": "cable-knit-throw",
+      "name": "Cable Knit Throw",
+      "category": "living-room",
+      "price": 54,
+      "compareAt": 72,
+      "isNew": false,
+      "photo": "photo-1640794334953-47993ef59351",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": {
+        "label": "Size",
+        "values": [
+          "50 × 60 in",
+          "50 × 70 in"
+        ]
+      },
+      "blurb": "A heavy cotton throw in a deep cable knit. Warm enough for the balcony, soft enough for a nap.",
+      "features": [
+        "100% cotton, no scratch",
+        "Machine washable",
+        "Gets softer with every wash"
+      ],
+      "specs": [
+        {
+          "label": "Material",
+          "value": "100% cotton"
+        },
+        {
+          "label": "Weight",
+          "value": "3.1 lb"
+        },
+        {
+          "label": "Care",
+          "value": "Machine wash cold, dry flat"
+        },
+        {
+          "label": "Made in",
+          "value": "Portugal"
+        }
+      ],
+      "stock": 26
+    },
+    {
+      "slug": "airtight-glass-jars",
+      "name": "Airtight Glass Jars, Set of 6",
+      "category": "kitchen",
+      "price": 37,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1559837957-bab8edc53c85",
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "Six clip-top jars in three sizes. Pasta, oats and spices stay fresh, and you can see when you are running low.",
+      "features": [
+        "Silicone seals you can replace",
+        "Dishwasher safe with the lid open",
+        "Small jars stack"
+      ],
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Glass, stainless steel, silicone"
+        },
+        {
+          "label": "Sizes",
+          "value": "1 × 68 oz, 1 × 34 oz, 4 × 8 oz"
+        },
+        {
+          "label": "Care",
+          "value": "Dishwasher safe"
+        },
+        {
+          "label": "Tallest jar",
+          "value": "11.4 in"
+        }
+      ],
+      "stock": 44
+    },
+    {
+      "slug": "pen-and-key-tray",
+      "name": "Pen and Key Tray",
+      "category": "study",
+      "price": 32,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1644463589256-02679b9c0767",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "A solid wood tray with a place for your phone, keys, pens and earbuds, so mornings start without a search.",
+      "features": [
+        "Five compartments of different sizes",
+        "Oiled beech that ages well",
+        "Felt base protects the desk"
+      ],
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Solid beech, natural oil"
+        },
+        {
+          "label": "Size",
+          "value": "12.2 × 7.1 × 1.4 in"
+        },
+        {
+          "label": "Weight",
+          "value": "1.5 lb"
+        },
+        {
+          "label": "Care",
+          "value": "Wipe with a dry cloth"
+        }
+      ],
+      "stock": 35
+    },
+    {
+      "slug": "dimmable-bulb",
+      "name": "White and Amber Bulb",
+      "category": "bedroom",
+      "price": 18,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1674659719067-8735479ba10c",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [
+        "photo-1712294252418-680891540aa8"
+      ],
+      "option": null,
+      "blurb": "Bright white for working, warm amber for winding down, and 16 million colors for everything in between.",
+      "features": [
+        "Connects over Wi-Fi, no hub to buy",
+        "Schedules, scenes and sunrise wake-up",
+        "Remembers its setting after a power cut"
+      ],
+      "specs": [
+        {
+          "label": "Brightness",
+          "value": "1,055 lumens (75 W equivalent)"
+        },
+        {
+          "label": "Power",
+          "value": "9.5 W"
+        },
+        {
+          "label": "Base",
+          "value": "E26"
+        },
+        {
+          "label": "Lifetime",
+          "value": "25,000 hours"
+        }
+      ],
+      "stock": 120
+    },
+    {
+      "slug": "self-watering-planter",
+      "name": "Self-Watering Planter",
+      "category": "balcony",
+      "price": 26,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1621274220348-41dc235ff439",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "A white pot with a hidden reservoir. Fill it once and most plants are happy for two to three weeks.",
+      "features": [
+        "Water level window at the back",
+        "Drainage insert included",
+        "Plant not included"
+      ],
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Recycled polypropylene"
+        },
+        {
+          "label": "Size",
+          "value": "6.3 × 6.1 in"
+        },
+        {
+          "label": "Reservoir",
+          "value": "17 fl oz"
+        },
+        {
+          "label": "Use",
+          "value": "Indoors"
+        }
+      ],
+      "stock": 62
+    },
+    {
+      "slug": "shelf-camera",
+      "name": "Shelf Camera",
+      "category": "hall",
+      "price": 63,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1715869618915-a7bf6608d4c3",
+      "focus": [
+        0.52,
+        0.62
+      ],
+      "zoom": 1.5,
+      "morePhotos": [
+        "photo-1728971975421-50f3dc9663a4"
+      ],
+      "option": null,
+      "blurb": "Turns to follow movement, sees in the dark and lets you talk through it. Close the shutter when you are home.",
+      "features": [
+        "360° pan and 110° tilt",
+        "Night vision up to 30 feet",
+        "Records to a memory card, no subscription needed"
+      ],
+      "specs": [
+        {
+          "label": "Video",
+          "value": "2K at 25 fps"
+        },
+        {
+          "label": "Storage",
+          "value": "microSD up to 256 GB"
+        },
+        {
+          "label": "Wi-Fi",
+          "value": "2.4 GHz"
+        },
+        {
+          "label": "Power",
+          "value": "USB-C, 6.5 ft cable"
+        }
+      ],
+      "stock": 40
+    },
+    {
+      "slug": "block-table-lamp",
+      "name": "Block Table Lamp",
+      "category": "living-room",
+      "price": 64,
+      "compareAt": null,
+      "isNew": true,
+      "photo": "photo-1769255119650-f658d3dbc397",
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "zoom": 1.6,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "A small walnut block under a linen shade. It gives a low, warm light that suits a bedside or a bookshelf.",
+      "features": [
+        "Touch dimmer with three levels",
+        "Bulb included and replaceable",
+        "Fabric cable, 6 feet long"
+      ],
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Walnut, linen"
+        },
+        {
+          "label": "Size",
+          "value": "5.5 × 11 in"
+        },
+        {
+          "label": "Bulb",
+          "value": "E12 LED, 4 W, 2700 K"
+        },
+        {
+          "label": "Cable",
+          "value": "6 ft"
+        }
+      ],
+      "stock": 17
+    },
+    {
+      "slug": "stoneware-mug",
+      "name": "Stoneware Mug",
+      "category": "kitchen",
+      "price": 16,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1514228742587-6b1558fcca3d",
+      "focus": [
+        0.35,
+        0.68
+      ],
+      "zoom": 1.5,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "A round, matte mug with a handle that fits three fingers and walls that keep coffee warm.",
+      "features": [
+        "Microwave and dishwasher safe",
+        "Smooth glaze inside, matte outside",
+        "Stacks two high"
+      ],
+      "specs": [
+        {
+          "label": "Capacity",
+          "value": "12 fl oz"
+        },
+        {
+          "label": "Material",
+          "value": "Stoneware"
+        },
+        {
+          "label": "Size",
+          "value": "3.5 × 3.3 in"
+        },
+        {
+          "label": "Care",
+          "value": "Dishwasher safe"
+        }
+      ],
+      "stock": 130
+    },
+    {
+      "slug": "over-ear-headphones",
+      "name": "Over-Ear Headphones",
+      "category": "study",
+      "price": 94,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1722891067479-5fd39edbfc3d",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "Over-ear headphones with soft cushions and noise cancelling that takes the edge off traffic, neighbors and the dishwasher.",
+      "features": [
+        "Active noise cancelling with a talk-through mode",
+        "Connects to two devices at once",
+        "Folds flat into the included pouch"
+      ],
+      "specs": [
+        {
+          "label": "Battery",
+          "value": "38 hours, 30 with noise cancelling"
+        },
+        {
+          "label": "Charging",
+          "value": "USB-C, 10 minutes for 4 hours"
+        },
+        {
+          "label": "Bluetooth",
+          "value": "5.3"
+        },
+        {
+          "label": "Weight",
+          "value": "8.8 oz"
+        }
+      ],
+      "stock": 31
+    },
+    {
+      "slug": "tabletop-humidifier",
+      "name": "Tabletop Humidifier",
+      "category": "bedroom",
+      "price": 49,
+      "compareAt": null,
+      "isNew": true,
+      "photo": "photo-1768471569643-717e823b5f9a",
+      "focus": [
+        0.62,
+        0.5
+      ],
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "Two soft streams of cool mist for dry winter air, in a column slim enough for a crowded desk.",
+      "features": [
+        "Fills from the top",
+        "Switches off when empty",
+        "Runs from a USB-C charger"
+      ],
+      "specs": [
+        {
+          "label": "Tank",
+          "value": "17 fl oz"
+        },
+        {
+          "label": "Runtime",
+          "value": "Up to 12 hours"
+        },
+        {
+          "label": "Noise",
+          "value": "Under 30 dB"
+        },
+        {
+          "label": "Size",
+          "value": "2.9 × 8.7 in"
+        }
+      ],
+      "stock": 37
+    },
+    {
+      "slug": "amber-candle-set",
+      "name": "Amber Candle Set",
+      "category": "balcony",
+      "price": 32,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1643122966676-29e8597257f7",
+      "focus": [
+        0.5,
+        0.65
+      ],
+      "zoom": null,
+      "morePhotos": [
+        "photo-1643122941450-b97c7d6ed673"
+      ],
+      "option": null,
+      "blurb": "Five soy candles in amber glass with copper lids. Scents run from fig and cedar to clean cotton.",
+      "features": [
+        "Soy wax and cotton wicks",
+        "Lids double as coasters",
+        "Reuse the jars once the wax is gone"
+      ],
+      "specs": [
+        {
+          "label": "Burn time",
+          "value": "25 hours each"
+        },
+        {
+          "label": "Wax",
+          "value": "100% soy"
+        },
+        {
+          "label": "Size",
+          "value": "5 jars, 3.5 oz each"
+        },
+        {
+          "label": "Scents",
+          "value": "Fig, cedar, cotton, tea, orange"
+        }
+      ],
+      "stock": 38
+    },
+    {
+      "slug": "learning-thermostat",
+      "name": "Learning Thermostat",
+      "category": "hall",
+      "price": 179,
+      "compareAt": 219,
+      "isNew": false,
+      "photo": "photo-1545259741-2ea3ebf61fa3",
+      "focus": [
+        0.68,
+        0.5
+      ],
+      "zoom": null,
+      "morePhotos": [
+        "photo-1545259742-b4fd8fea67e4"
+      ],
+      "option": null,
+      "blurb": "Learns when you are home and what temperature you like, then stops heating empty rooms.",
+      "features": [
+        "Builds a schedule in about a week",
+        "Monthly energy report",
+        "Turn the ring to override it at any time"
+      ],
+      "specs": [
+        {
+          "label": "Display",
+          "value": "2.1 in color"
+        },
+        {
+          "label": "Works with",
+          "value": "Most 24 V heating and cooling systems"
+        },
+        {
+          "label": "Wi-Fi",
+          "value": "2.4 and 5 GHz"
+        },
+        {
+          "label": "Installation",
+          "value": "About 30 minutes"
+        }
+      ],
+      "stock": 9
+    },
+    {
+      "slug": "ring-vase",
+      "name": "Ring Vase",
+      "category": "living-room",
+      "price": 38,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1643569556871-91ec60671ed7",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "A matte stoneware ring that looks finished with a single dried stem, or with nothing in it at all.",
+      "features": [
+        "Shaped and glazed by hand, so each one differs slightly",
+        "Watertight for fresh flowers",
+        "Weighted base"
+      ],
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Stoneware"
+        },
+        {
+          "label": "Size",
+          "value": "8.3 × 8.7 × 2.4 in"
+        },
+        {
+          "label": "Opening",
+          "value": "0.9 in"
+        },
+        {
+          "label": "Care",
+          "value": "Hand wash"
+        }
+      ],
+      "stock": 22
+    },
+    {
+      "slug": "smart-display-10",
+      "name": "Smart Display 10",
+      "category": "kitchen",
+      "price": 139,
+      "compareAt": null,
+      "isNew": true,
+      "photo": "photo-1650682009477-52fd77302b78",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "Recipes, calendars and video calls on the counter, and family photos the rest of the time.",
+      "features": [
+        "Step-by-step recipes you can scroll by voice",
+        "Camera cover for privacy",
+        "Shared family calendar"
+      ],
+      "specs": [
+        {
+          "label": "Screen",
+          "value": "10.1 in, 1280 × 800"
+        },
+        {
+          "label": "Speakers",
+          "value": "2 × 10 W"
+        },
+        {
+          "label": "Connection",
+          "value": "Wi-Fi 5, Bluetooth 5.0"
+        },
+        {
+          "label": "Power",
+          "value": "Mains, 5 ft cable"
+        }
+      ],
+      "stock": 21
+    },
+    {
+      "slug": "desk-microphone",
+      "name": "Desk Microphone",
+      "category": "study",
+      "price": 119,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1643561168149-c87b14f3abd7",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "Makes calls and recordings sound close and clear, even in a room with bare walls.",
+      "features": [
+        "Plugs straight into USB-C",
+        "Tap to mute",
+        "Foam cover and desk arm included"
+      ],
+      "specs": [
+        {
+          "label": "Type",
+          "value": "Dynamic, cardioid"
+        },
+        {
+          "label": "Connection",
+          "value": "USB-C and XLR"
+        },
+        {
+          "label": "Sample rate",
+          "value": "48 kHz, 24-bit"
+        },
+        {
+          "label": "Weight",
+          "value": "1.4 lb"
+        }
+      ],
+      "stock": 23
+    },
+    {
+      "slug": "open-garment-rack",
+      "name": "Open Garment Rack",
+      "category": "bedroom",
+      "price": 58,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1580682312385-e94d8de1cf3c",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "A slim steel rail for a small bedroom, a hallway or laundry day. It goes up without tools.",
+      "features": [
+        "Holds up to 55 lb",
+        "No tools, five minutes",
+        "Rounded corners, nothing to catch on"
+      ],
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Powder-coated steel"
+        },
+        {
+          "label": "Size",
+          "value": "39 × 16 × 59 in"
+        },
+        {
+          "label": "Max load",
+          "value": "55 lb"
+        },
+        {
+          "label": "Weight",
+          "value": "7.7 lb"
+        }
+      ],
+      "stock": 18
+    },
+    {
+      "slug": "instant-camera",
+      "name": "Instant Camera",
+      "category": "balcony",
+      "price": 89,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1613600143671-234a54c236eb",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "Point, press, and hand someone a photo. The flash sets itself, so there is nothing to learn.",
+      "features": [
+        "Automatic exposure and flash",
+        "Close-up mode with a selfie mirror",
+        "Prints develop in 90 seconds"
+      ],
+      "specs": [
+        {
+          "label": "Film",
+          "value": "Mini instant, 2.4 × 1.8 in image"
+        },
+        {
+          "label": "Lens",
+          "value": "60 mm, f/12.7"
+        },
+        {
+          "label": "Power",
+          "value": "2 AA batteries, included"
+        },
+        {
+          "label": "Weight",
+          "value": "10.8 oz without film"
+        }
+      ],
+      "stock": 24
+    },
+    {
+      "slug": "timer-plug",
+      "name": "Timer Plug",
+      "category": "hall",
+      "price": 17,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1729839206142-d03c98f921fd",
+      "focus": [
+        0.26,
+        0.57
+      ],
+      "zoom": 2.6,
+      "morePhotos": [],
+      "option": {
+        "label": "Plug type",
+        "values": [
+          "EU",
+          "UK",
+          "US"
+        ]
+      },
+      "blurb": "Turns an ordinary lamp, fan or coffee maker into one you can schedule, time and switch from your phone.",
+      "features": [
+        "Shows how much power each device uses",
+        "Away mode switches lights on and off for you",
+        "Set up in about two minutes"
+      ],
+      "specs": [
+        {
+          "label": "Max load",
+          "value": "16 A (EU), 13 A (UK), 15 A (US)"
+        },
+        {
+          "label": "Wi-Fi",
+          "value": "2.4 GHz"
+        },
+        {
+          "label": "Works with",
+          "value": "Alexa, Google Home"
+        },
+        {
+          "label": "Size",
+          "value": "2.0 × 2.0 × 2.2 in"
+        }
+      ],
+      "stock": 88
+    },
+    {
+      "slug": "linen-cushion-set",
+      "name": "Linen Cushion Set",
+      "category": "living-room",
+      "price": 48,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1778141304044-455803e12610",
+      "focus": [
+        0.45,
+        0.6
+      ],
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "Two cushions, one dusty blue and one brown, in washed linen with feather filling.",
+      "features": [
+        "Covers zip off for washing",
+        "Filling included",
+        "Colors chosen to sit together"
+      ],
+      "specs": [
+        {
+          "label": "Cover",
+          "value": "100% linen"
+        },
+        {
+          "label": "Filling",
+          "value": "Feather and down"
+        },
+        {
+          "label": "Size",
+          "value": "18 × 18 in each"
+        },
+        {
+          "label": "Care",
+          "value": "Machine wash cold"
+        }
+      ],
+      "stock": 25
+    },
+    {
+      "slug": "upright-charger",
+      "name": "Upright Charger",
+      "category": "kitchen",
+      "price": 27,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1617975316514-69cd7e16c2a4",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "Props your phone upright and charges it at the same time, so you can follow a recipe or take a call without hunting for a cable.",
+      "features": [
+        "Charges in portrait or landscape",
+        "Works through cases up to 3 mm thick",
+        "Rubber feet keep it still on wood and glass"
+      ],
+      "specs": [
+        {
+          "label": "Output",
+          "value": "Up to 15 W"
+        },
+        {
+          "label": "Input",
+          "value": "USB-C, cable included"
+        },
+        {
+          "label": "Size",
+          "value": "4.6 × 3.1 × 2.8 in"
+        },
+        {
+          "label": "Weight",
+          "value": "5.3 oz"
+        }
+      ],
+      "stock": 48
+    },
+    {
+      "slug": "silent-wireless-mouse",
+      "name": "Silent Wireless Mouse",
+      "category": "study",
+      "price": 28,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1658070429465-848c0796abf3",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "Clicks you can barely hear, for shared desks and late nights. Shaped for the right or left hand.",
+      "features": [
+        "Quiet switches",
+        "Tracks on almost any surface",
+        "USB receiver tucks inside"
+      ],
+      "specs": [
+        {
+          "label": "Battery",
+          "value": "1 AA, up to 18 months"
+        },
+        {
+          "label": "Connection",
+          "value": "Bluetooth or 2.4 GHz"
+        },
+        {
+          "label": "Sensor",
+          "value": "1,600 dpi"
+        },
+        {
+          "label": "Weight",
+          "value": "3 oz"
+        }
+      ],
+      "stock": 90
+    },
+    {
+      "slug": "wireless-charging-pad",
+      "name": "Wireless Charging Pad",
+      "category": "bedroom",
+      "price": 19,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1591290619618-904f6dd935e3",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "A flat, quiet pad for the nightstand. Put your phone down and it charges. That is all it does.",
+      "features": [
+        "No blinking light at night",
+        "Works through most cases",
+        "Charges earbuds too"
+      ],
+      "specs": [
+        {
+          "label": "Output",
+          "value": "Up to 10 W"
+        },
+        {
+          "label": "Input",
+          "value": "USB-C, cable included"
+        },
+        {
+          "label": "Diameter",
+          "value": "3.9 in"
+        },
+        {
+          "label": "Weight",
+          "value": "2.6 oz"
+        }
+      ],
+      "stock": 84
+    },
+    {
+      "slug": "round-travel-speaker",
+      "name": "Round Travel Speaker",
+      "category": "balcony",
+      "price": 69,
+      "compareAt": null,
+      "isNew": true,
+      "photo": "photo-1621266034770-74d35534f9ae",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "A flat, round speaker on a leather loop. Hang it from a bag, a branch or the shower rail.",
+      "features": [
+        "Leather hanging loop",
+        "Dust and splash resistant",
+        "Speakerphone for calls"
+      ],
+      "specs": [
+        {
+          "label": "Battery",
+          "value": "18 hours"
+        },
+        {
+          "label": "Output",
+          "value": "15 W"
+        },
+        {
+          "label": "Protection",
+          "value": "IP67"
+        },
+        {
+          "label": "Weight",
+          "value": "8.4 oz"
+        }
+      ],
+      "stock": 27
+    },
+    {
+      "slug": "smart-home-starter-kit",
+      "name": "Smart Home Starter Kit",
+      "category": "hall",
+      "price": 129,
+      "compareAt": 158,
+      "isNew": false,
+      "photo": "photo-1730967844913-29eb5cae5f34",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "A camera, a plug, a bulb and three sensors that already know each other. Set up once, in one app.",
+      "features": [
+        "Everything pairs with a single code",
+        "Ready-made routines for leaving and coming home",
+        "Add up to 50 devices later"
+      ],
+      "specs": [
+        {
+          "label": "Includes",
+          "value": "Camera, plug, bulb, 3 sensors"
+        },
+        {
+          "label": "Wi-Fi",
+          "value": "2.4 GHz"
+        },
+        {
+          "label": "Works with",
+          "value": "Alexa, Google Home"
+        },
+        {
+          "label": "Subscription",
+          "value": "None"
+        }
+      ],
+      "stock": 16
+    },
+    {
+      "slug": "smart-speaker",
+      "name": "Smart Speaker",
+      "category": "living-room",
+      "price": 99,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1586078875290-c22eb791ad5d",
+      "focus": null,
+      "zoom": 1.3,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "Plays music in every corner of the room, sets timers with your hands full and controls the rest of your smart home.",
+      "features": [
+        "Tunes itself to the room",
+        "Physical switch that mutes the microphones",
+        "Group several for whole-home audio"
+      ],
+      "specs": [
+        {
+          "label": "Drivers",
+          "value": "4 in woofer, 2 tweeters"
+        },
+        {
+          "label": "Connection",
+          "value": "Wi-Fi 6, Bluetooth 5.2"
+        },
+        {
+          "label": "Size",
+          "value": "5.6 × 6.6 in"
+        },
+        {
+          "label": "Power",
+          "value": "Mains, 5 ft cable"
+        }
+      ],
+      "stock": 33
+    },
+    {
+      "slug": "oak-floating-shelf",
+      "name": "Oak Floating Shelf",
+      "category": "kitchen",
+      "price": 45,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1781032384657-320d38787e77",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "A single thick oak board with its brackets hidden inside. Nothing to see but wood.",
+      "features": [
+        "Holds up to 44 lb on a masonry wall",
+        "Drilling template in the box",
+        "Oiled finish you can renew yourself"
+      ],
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Solid oak"
+        },
+        {
+          "label": "Size",
+          "value": "31.5 × 9 × 1.4 in"
+        },
+        {
+          "label": "Max load",
+          "value": "44 lb"
+        },
+        {
+          "label": "Includes",
+          "value": "Bracket, screws, wall plugs"
+        }
+      ],
+      "stock": 20
+    },
+    {
+      "slug": "adjustable-phone-stand",
+      "name": "Adjustable Phone Stand",
+      "category": "study",
+      "price": 27,
+      "compareAt": null,
+      "isNew": true,
+      "photo": "photo-1760443728221-0feabf5a0130",
+      "focus": [
+        0.3,
+        0.5
+      ],
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "A slim metal stand that lifts your phone to eye level. Change the height and angle with one hand.",
+      "features": [
+        "Height adjusts from 5 to 8 inches",
+        "Weighted base will not tip",
+        "Folds flat for travel"
+      ],
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Aluminum, silicone pads"
+        },
+        {
+          "label": "Fits",
+          "value": "Phones and tablets up to 11 in"
+        },
+        {
+          "label": "Weight",
+          "value": "9.5 oz"
+        },
+        {
+          "label": "Max load",
+          "value": "2.2 lb"
+        }
+      ],
+      "stock": 46
+    },
+    {
+      "slug": "slim-hangers",
+      "name": "Slim Hangers, Set of 10",
+      "category": "bedroom",
+      "price": 24,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1517502166878-35c93a0072f0",
+      "focus": [
+        0.45,
+        0.35
+      ],
+      "zoom": 1.2,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "Slim white wood hangers that take up half the space of ordinary ones and keep shoulders in shape.",
+      "features": [
+        "Notches for straps",
+        "Smooth finish that will not snag knits",
+        "Swivel hook"
+      ],
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Painted beech, steel"
+        },
+        {
+          "label": "Width",
+          "value": "17.3 in"
+        },
+        {
+          "label": "Thickness",
+          "value": "0.4 in"
+        },
+        {
+          "label": "Pack",
+          "value": "10 hangers"
+        }
+      ],
+      "stock": 105
+    },
+    {
+      "slug": "pocket-power-bank",
+      "name": "Pocket Power Bank",
+      "category": "balcony",
+      "price": 40,
+      "compareAt": 50,
+      "isNew": false,
+      "photo": "photo-1706275399494-fb26bbc5da63",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "A brushed aluminum battery that charges most phones twice and still fits in a jacket pocket.",
+      "features": [
+        "Charges two devices at once",
+        "Recharges fully in two hours",
+        "Allowed in cabin baggage"
+      ],
+      "specs": [
+        {
+          "label": "Capacity",
+          "value": "10,000 mAh"
+        },
+        {
+          "label": "Output",
+          "value": "22.5 W USB-C, 18 W USB-A"
+        },
+        {
+          "label": "Size",
+          "value": "3.9 × 2.4 × 0.9 in"
+        },
+        {
+          "label": "Weight",
+          "value": "7.4 oz"
+        }
+      ],
+      "stock": 95
+    },
+    {
+      "slug": "pocket-earbuds",
+      "name": "Pocket Earbuds",
+      "category": "hall",
+      "price": 86,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1580477371194-4593e3c7c6cf",
+      "focus": [
+        0.5,
+        0.52
+      ],
+      "zoom": 1.7,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "Small earbuds with a snug fit, clear calls and a case that slips into a coin pocket.",
+      "features": [
+        "Noise cancelling and transparency modes",
+        "Four sizes of silicone tips",
+        "Sweat and splash resistant"
+      ],
+      "specs": [
+        {
+          "label": "Battery",
+          "value": "6 hours, 30 with the case"
+        },
+        {
+          "label": "Charging",
+          "value": "USB-C or wireless"
+        },
+        {
+          "label": "Bluetooth",
+          "value": "5.3"
+        },
+        {
+          "label": "Protection",
+          "value": "IPX4"
+        }
+      ],
+      "stock": 64
+    },
+    {
+      "slug": "mini-projector",
+      "name": "Mini Projector",
+      "category": "living-room",
+      "price": 229,
+      "compareAt": 279,
+      "isNew": false,
+      "photo": "photo-1589113050289-1c654e7e305d",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "Turns a blank wall into a 100-inch screen. It focuses itself, so movie night starts in a minute.",
+      "features": [
+        "Autofocus and automatic keystone",
+        "Streaming apps built in",
+        "Quiet fan"
+      ],
+      "specs": [
+        {
+          "label": "Resolution",
+          "value": "1080p"
+        },
+        {
+          "label": "Brightness",
+          "value": "500 ANSI lumens"
+        },
+        {
+          "label": "Screen size",
+          "value": "40 to 120 in"
+        },
+        {
+          "label": "Ports",
+          "value": "HDMI, USB-A, headphones"
+        }
+      ],
+      "stock": 11
+    },
+    {
+      "slug": "classic-wall-clock",
+      "name": "Classic Wall Clock",
+      "category": "kitchen",
+      "price": 42,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1563861826100-9cb868fdbe1c",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "Clear numerals, a thin black frame and a sweep movement you will not hear at night.",
+      "features": [
+        "Silent sweep movement",
+        "Glass front",
+        "Hangs on a single screw"
+      ],
+      "specs": [
+        {
+          "label": "Diameter",
+          "value": "12 in"
+        },
+        {
+          "label": "Power",
+          "value": "1 AA battery"
+        },
+        {
+          "label": "Frame",
+          "value": "Aluminum"
+        },
+        {
+          "label": "Weight",
+          "value": "1.9 lb"
+        }
+      ],
+      "stock": 29
+    },
+    {
+      "slug": "tablet-11-with-pen",
+      "name": "Tablet 11 with Pen",
+      "category": "study",
+      "price": 349,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1625864667534-aa5208d45a87",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "An 11-inch tablet with a pen that feels close to paper. For notes, sketches and reading in bed.",
+      "features": [
+        "Pen snaps to the side and charges there",
+        "All-day battery",
+        "Splits the screen between two apps"
+      ],
+      "specs": [
+        {
+          "label": "Display",
+          "value": "11 in, 120 Hz"
+        },
+        {
+          "label": "Storage",
+          "value": "128 GB"
+        },
+        {
+          "label": "Battery",
+          "value": "Up to 12 hours"
+        },
+        {
+          "label": "Weight",
+          "value": "1.05 lb"
+        }
+      ],
+      "stock": 13
+    },
+    {
+      "slug": "laundry-basket",
+      "name": "Wicker Laundry Basket",
+      "category": "bedroom",
+      "price": 44,
+      "compareAt": 55,
+      "isNew": false,
+      "photo": "photo-1645542554266-b275c100103c",
+      "focus": [
+        0.45,
+        0.6
+      ],
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "A sturdy willow basket that carries a full load and looks fine left out in the bedroom.",
+      "features": [
+        "Reinforced handles",
+        "Holds one full wash load",
+        "Smooth inside, so nothing snags"
+      ],
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Natural willow"
+        },
+        {
+          "label": "Size",
+          "value": "18 × 14 × 15 in"
+        },
+        {
+          "label": "Volume",
+          "value": "13 gal"
+        },
+        {
+          "label": "Weight",
+          "value": "2.4 lb"
+        }
+      ],
+      "stock": 15
+    },
+    {
+      "slug": "pocket-phone-tripod",
+      "name": "Pocket Phone Tripod",
+      "category": "balcony",
+      "price": 22,
+      "compareAt": 28,
+      "isNew": false,
+      "photo": "photo-1576299090369-9067e4adca28",
+      "focus": [
+        0.68,
+        0.5
+      ],
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "Folds to the size of a pen case and holds your phone steady for group photos and long exposures.",
+      "features": [
+        "Bluetooth shutter button included",
+        "Rubber feet for uneven ground",
+        "Grips phones 2.3 to 3.6 inches wide"
+      ],
+      "specs": [
+        {
+          "label": "Height",
+          "value": "4.5 to 9 in"
+        },
+        {
+          "label": "Max load",
+          "value": "1.1 lb"
+        },
+        {
+          "label": "Weight",
+          "value": "3.5 oz"
+        },
+        {
+          "label": "Remote range",
+          "value": "30 ft"
+        }
+      ],
+      "stock": 58
+    },
+    {
+      "slug": "smartwatch-active",
+      "name": "Smartwatch Active",
+      "category": "hall",
+      "price": 149,
+      "compareAt": 189,
+      "isNew": false,
+      "photo": "photo-1660844817855-3ecc7ef21f12",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": {
+        "label": "Band",
+        "values": [
+          "S/M",
+          "M/L"
+        ]
+      },
+      "blurb": "Tracks your runs, sleep and heart rate, and shows only the notifications you choose.",
+      "features": [
+        "Built-in GPS",
+        "Swim-proof to 164 feet",
+        "Soft band in a pale mint"
+      ],
+      "specs": [
+        {
+          "label": "Display",
+          "value": "1.6 in AMOLED"
+        },
+        {
+          "label": "Battery",
+          "value": "7 days, 14 in saver mode"
+        },
+        {
+          "label": "Compatibility",
+          "value": "iOS 16 and Android 10 or later"
+        },
+        {
+          "label": "Weight",
+          "value": "1.1 oz without band"
+        }
+      ],
+      "stock": 19
+    },
+    {
+      "slug": "retro-tabletop-radio",
+      "name": "Retro Tabletop Radio",
+      "category": "living-room",
+      "price": 74,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1612869544295-eda1013274aa",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "The look of a 1960s transistor set with Bluetooth inside. Turn the dial or play from your phone.",
+      "features": [
+        "FM and AM with a real tuning dial",
+        "Bluetooth for everything else",
+        "Runs on mains or batteries"
+      ],
+      "specs": [
+        {
+          "label": "Output",
+          "value": "8 W"
+        },
+        {
+          "label": "Battery",
+          "value": "20 hours, 4 AA cells"
+        },
+        {
+          "label": "Connection",
+          "value": "Bluetooth 5.0, 3.5 mm input"
+        },
+        {
+          "label": "Size",
+          "value": "10.2 × 6.3 × 2.8 in"
+        }
+      ],
+      "stock": 19
+    },
+    {
+      "slug": "everyday-headphones",
+      "name": "Everyday Headphones",
+      "category": "study",
+      "price": 45,
+      "compareAt": 60,
+      "isNew": false,
+      "photo": "photo-1742783637429-2452a4caee8c",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "Light on-ear headphones for calls, commutes and podcasts, with buttons you can find by feel.",
+      "features": [
+        "Folds to fit a small bag",
+        "Works wired when the battery runs out",
+        "Clear microphone for calls"
+      ],
+      "specs": [
+        {
+          "label": "Battery",
+          "value": "50 hours"
+        },
+        {
+          "label": "Charging",
+          "value": "USB-C"
+        },
+        {
+          "label": "Bluetooth",
+          "value": "5.2"
+        },
+        {
+          "label": "Weight",
+          "value": "5.4 oz"
+        }
+      ],
+      "stock": 60
+    },
+    {
+      "slug": "textured-phone-case",
+      "name": "Textured Phone Case",
+      "category": "hall",
+      "price": 22,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1692780256774-198bc0a3bbf0",
+      "focus": [
+        0.45,
+        0.5
+      ],
+      "zoom": null,
+      "morePhotos": [],
+      "option": {
+        "label": "Color",
+        "values": [
+          "Sage",
+          "Sky",
+          "Graphite",
+          "Red",
+          "Navy",
+          "Forest"
+        ]
+      },
+      "blurb": "A thin woven-texture case with a magnetic ring built in. Good grip without the bulk.",
+      "features": [
+        "Works with magnetic chargers",
+        "Raised edge protects the camera",
+        "Drop tested from 6 feet"
+      ],
+      "specs": [
+        {
+          "label": "Thickness",
+          "value": "0.05 in"
+        },
+        {
+          "label": "Material",
+          "value": "Aramid fiber, soft TPU"
+        },
+        {
+          "label": "Weight",
+          "value": "0.8 oz"
+        },
+        {
+          "label": "Fits",
+          "value": "6.1 in phones"
+        }
+      ],
+      "stock": 76
+    },
+    {
+      "slug": "woven-plant-basket",
+      "name": "Woven Plant Basket",
+      "category": "living-room",
+      "price": 28,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1601916862476-8bbfd397ba8a",
+      "focus": [
+        0.68,
+        0.55
+      ],
+      "zoom": 1.35,
+      "morePhotos": [],
+      "option": null,
+      "blurb": "Woven seagrass with two handles. Drop in a plant pot, or use it for blankets and toys.",
+      "features": [
+        "Handwoven from natural seagrass",
+        "Folds flat for storage",
+        "Fits pots up to 10 inches wide"
+      ],
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Seagrass"
+        },
+        {
+          "label": "Size",
+          "value": "12 × 11 in"
+        },
+        {
+          "label": "Care",
+          "value": "Brush clean, keep dry"
+        },
+        {
+          "label": "Made in",
+          "value": "Vietnam"
+        }
+      ],
+      "stock": 41
+    },
+    {
+      "slug": "braided-usb-c-cable",
+      "name": "Braided USB-C Cable",
+      "category": "study",
+      "price": 15,
+      "compareAt": null,
+      "isNew": false,
+      "photo": "photo-1595756630452-736bc8ef3693",
+      "focus": null,
+      "zoom": null,
+      "morePhotos": [],
+      "option": {
+        "label": "Length",
+        "values": [
+          "3 ft",
+          "6 ft"
+        ]
+      },
+      "blurb": "A woven cable that does not kink, with metal ends that do not wobble. Fast enough for a laptop.",
+      "features": [
+        "Tested to 20,000 bends",
+        "Charges phones, tablets and laptops",
+        "Leather tie included"
+      ],
+      "specs": [
+        {
+          "label": "Power",
+          "value": "Up to 100 W"
+        },
+        {
+          "label": "Data",
+          "value": "480 Mbps"
+        },
+        {
+          "label": "Connectors",
+          "value": "USB-C to USB-C"
+        },
+        {
+          "label": "Jacket",
+          "value": "Braided nylon"
+        }
+      ],
+      "stock": 210
+    }
+  ]
+}

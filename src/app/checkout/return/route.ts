@@ -20,7 +20,7 @@ export async function POST(request: Request) {
       });
     } catch (error) {
       // The confirmation page asks again, and so does the API every few minutes.
-      console.error("The HomeStuff API could not be told that a customer returned from iyzico.", error);
+      console.error("The Antre API could not be told that a customer returned from iyzico.", error);
     }
     // An unpaid order puts its products back in stock.
     await refreshCatalog();

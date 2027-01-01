@@ -20,7 +20,7 @@ export const useAccount = account.use;
 
 /** Where the person icon leads. */
 export const useAccountLink = () =>
-  account.use().status === "guest" ? { name: "Sign In", href: "/sign-in" } : { name: "Account", href: "/account" };
+  account.use().status === "guest" ? { name: "Sign in", href: "/sign-in" } : { name: "Account", href: "/account" };
 
 export const providerNames = { google: "Google", apple: "Apple" };
 export type Provider = keyof typeof providerNames;
@@ -48,7 +48,7 @@ const storage = {
 };
 
 function createSync<T>(name: string, local: { get(): T; set(update: () => T): void }, toBody: (value: T) => unknown) {
-  const key = `homestuff:saved-${name}`;
+  const key = `antre:saved-${name}`;
   const serialize = (value: T) => JSON.stringify(toBody(value));
   let saved = storage.read(key);
   let running = false;

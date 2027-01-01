@@ -1,15 +1,19 @@
-# HomeStuff
+# Antre
 
-An online shop for home and lifestyle gadgets, built as a full-stack project: a Next.js storefront, an ASP.NET Core
-API on .NET 10 and a PostgreSQL database, all started with one Docker command.
+An online shop for the home that you walk through like a flat: the home page is a floor plan, and every room opens
+into its own shelf. Built as a full-stack project with a Next.js storefront, an ASP.NET Core API on .NET 10 and a
+PostgreSQL database, all started with one Docker command.
 
-![The home page, with a living room photo, the search field and the first products](docs/screenshots/home.webp)
+"Antre" is Turkish for the small hall behind the front door.
+
+![The home page: a floor plan with photos in the rooms, open doors and room names](docs/screenshots/home.webp)
 
 ## Features
 
-- 47 products in six categories, with search, filters, sorting and collections
-- Product pages with a photo gallery, stock status and reviews
-- Cart, promo codes (try `WELCOME10` on a first order) and free standard shipping from $50
+- A floor plan as the way in: point at a room and its light comes on, press it and you are there
+- 47 products in six rooms, with search, filters, sorting and sets
+- Product pages with photos, stock status, and what else is in the same room
+- Cart, promo codes (try `COMEIN10` on a first order) and free standard shipping from $50
 - Checkout by card through iyzico with 3D Secure, or payment on delivery
 - Sign-in with email, Google or Apple, with order history and a cart and wishlist saved to the account
 - Layouts for phones and desktops
@@ -18,15 +22,15 @@ API on .NET 10 and a PostgreSQL database, all started with one Docker command.
 
 | Shop | Product page |
 | :---: | :---: |
-| ![All products with categories and filters](docs/screenshots/shop.webp) | ![Wireless headphones with price, quantity and buttons](docs/screenshots/product.webp) |
+| ![A room page with its light on in the small floor plan, filters and products](docs/screenshots/shop.webp) | ![Headphones with the room they belong to, price, quantity and buttons](docs/screenshots/product.webp) |
 | **Cart** | **Sign-in** |
-| ![Cart with three products and the order summary](docs/screenshots/cart.webp) | ![Sign-in page with Google and Apple buttons next to a house made of room photos](docs/screenshots/sign-in.webp) |
+| ![Cart with two products and the order summary](docs/screenshots/cart.webp) | ![Sign-in page with Google and Apple buttons next to the floor plan at the front door](docs/screenshots/sign-in.webp) |
 
 ### On a phone
 
 | Home | Shop | Product |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/phone-home.webp" width="260" alt="Home page on a phone"> | <img src="docs/screenshots/phone-shop.webp" width="260" alt="Product list on a phone"> | <img src="docs/screenshots/phone-product.webp" width="260" alt="Product page on a phone"> |
+| <img src="docs/screenshots/phone-home.webp" width="260" alt="Home page on a phone"> | <img src="docs/screenshots/phone-shop.webp" width="260" alt="A room page on a phone"> | <img src="docs/screenshots/phone-product.webp" width="260" alt="Product page on a phone"> |
 
 ## Tech stack
 
@@ -84,7 +88,7 @@ How it works:
 - If money arrives for an order that is already cancelled, the API gives it back. If iyzico refuses that, the API log
   has a line that starts with `crit`, and the payment has to be returned in the iyzico panel.
 
-To use the keys without Docker, run these in `api/HomeStuff.Api`. They are saved outside of the project:
+To use the keys without Docker, run these in `api/Antre.Api`. They are saved outside of the project:
 
 ```bash
 dotnet user-secrets set Iyzico:ApiKey "<your API key>"
@@ -140,7 +144,7 @@ How it works:
 - Apple may pass on a private address that forwards to the customer. To reach it, Apple has to know the sender first.
 - The logos are the companies' own artwork. Their rules do not allow other colors, or one button smaller than the other.
 
-To use the keys without Docker, save them outside of the project, in `api/HomeStuff.Api`:
+To use the keys without Docker, save them outside of the project, in `api/Antre.Api`:
 
 ```bash
 dotnet user-secrets set Google:ClientId "<your client ID>"
@@ -180,7 +184,7 @@ docker compose up -d db
 ```
 
 ```bash
-dotnet watch --project api/HomeStuff.Api
+dotnet watch --project api/Antre.Api
 ```
 
 The API listens on http://localhost:5080 and describes itself at http://localhost:5080/openapi/v1.json.
@@ -196,13 +200,13 @@ echo 'export PATH="$HOME/.dotnet:$PATH"' >> ~/.zshrc
 | Changed | Run |
 | --- | --- |
 | Request or response types | `pnpm api:types`, with the API running. It rewrites `src/lib/api-types.ts` |
-| Classes in `Data/` | In `api/`: `dotnet tool restore`, then `dotnet dotnet-ef migrations add <Name> --project HomeStuff.Api -o Data/Migrations`. The API applies it on its next start |
+| Classes in `Data/` | In `api/`: `dotnet tool restore`, then `dotnet dotnet-ef migrations add <Name> --project Antre.Api -o Data/Migrations`. The API applies it on its next start |
 | `Data/Seed/catalog.json` | Nothing for a database that already has products. The seed only fills an empty one |
 
 ### Tests
 
 ```bash
-dotnet test api/HomeStuff.Api.Tests
+dotnet test api/Antre.Api.Tests
 ```
 
 They run against a real PostgreSQL that Docker starts for them. Set `TEST_DATABASE` to a connection string to use
@@ -212,19 +216,22 @@ a server that already runs. Each run makes its own database there and removes it
 
 | Path | What it holds |
 | --- | --- |
-| `api/HomeStuff.Api/Data` | Tables, migrations and the seed |
-| `api/HomeStuff.Api/Checkout` | Prices, promo codes, stock, orders and card payments |
-| `api/HomeStuff.Api/Account` | Sign-in, also with Google and Apple, saved cart and wishlist |
+| `api/Antre.Api/Data` | Tables, migrations and the seed |
+| `api/Antre.Api/Checkout` | Prices, promo codes, stock, orders and card payments |
+| `api/Antre.Api/Account` | Sign-in, also with Google and Apple, saved cart and wishlist |
 | `src/lib/catalog-server.ts` | Loads the products, keeps them for a minute, and decides after an order whether pages change |
 | `src/lib/catalog-client.ts` | The full product list in the browser, loaded from `/catalog.json` when first needed |
 | `src/app/api` | Passes requests from the browser on to the API |
 | `src/app/checkout/return` | Where iyzico sends customers back to |
+| `src/data/rooms.ts`, `src/components/plan` | The rooms, and the floor plan drawn from them |
 | `src/app/sign-in`, `src/components/account` | The sign-in page and the account page |
 | `src/lib/store.ts`, `src/lib/account.ts` | Cart and wishlist in the browser, and saving them to the account |
-| `src/data` | Texts that are still part of the code: collections, blog, help pages, sample reviews |
+| `src/data` | Texts that are still part of the code: sets, notes, help pages |
 
 If this folder syncs with iCloud, as Desktop and Documents often do, copies named like `file 2.js` can turn up in
 build output. A folder outside of them, such as `~/dev`, avoids that.
+
+The design rules are in [DESIGN.md](DESIGN.md).
 
 ## Before a real launch
 
@@ -242,5 +249,5 @@ build output. A folder outside of them, such as `~/dev`, avoids that.
 
 ## Credits
 
-Photos come from [Unsplash](https://unsplash.com). Products, prices, ratings and reviews are sample content.
+Photos come from [Unsplash](https://unsplash.com). Products and prices are sample content.
 This is a demo project, not a real shop.

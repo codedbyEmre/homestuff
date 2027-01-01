@@ -1,19 +1,19 @@
 # The whole shop:          docker compose up --build       http://localhost:8080
 # Only the API and data:   docker compose up -d db api     then pnpm dev on http://localhost:3000
-name: homestuff
+name: antre
 
 services:
   db:
     image: postgres:18-alpine
     environment:
-      POSTGRES_USER: homestuff
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-homestuff}
-      POSTGRES_DB: homestuff
+      POSTGRES_USER: antre
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-antre}
+      POSTGRES_DB: antre
     # Reachable from this computer only.
     ports: ["127.0.0.1:5432:5432"]
     volumes: ["db:/var/lib/postgresql"]
     healthcheck:
-      test: ["CMD", "pg_isready", "-U", "homestuff", "-d", "homestuff"]
+      test: ["CMD", "pg_isready", "-U", "antre", "-d", "antre"]
       interval: 3s
       timeout: 3s
       retries: 20
@@ -22,7 +22,7 @@ services:
     build: ./api
     environment:
       # GSS (Kerberos) is not used here, and the small Alpine image does not have its library.
-      ConnectionStrings__Shop: Host=db;Database=homestuff;Username=homestuff;Password=${POSTGRES_PASSWORD:-homestuff};GSS Encryption Mode=Disable
+      ConnectionStrings__Shop: Host=db;Database=antre;Username=antre;Password=${POSTGRES_PASSWORD:-antre};GSS Encryption Mode=Disable
       # The visitor's address and https come from the storefront, the only one that calls the API.
       ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
       # Card payment starts working once .env has the keys. See .env.example.

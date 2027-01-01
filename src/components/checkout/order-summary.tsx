@@ -15,7 +15,7 @@ export function TotalRows({ totals }: { totals: Totals }) {
         <dd>{formatPrice(totals.subtotal)}</dd>
       </div>
       {totals.discount > 0 && (
-        <div className="flex justify-between text-forest">
+        <div className="flex justify-between text-wall">
           <dt>Discount</dt>
           <dd className="shrink-0 whitespace-nowrap">−{formatPrice(totals.discount)}</dd>
         </div>
@@ -61,11 +61,11 @@ export function PromoField() {
 
   if (promo) {
     return (
-      <p className="flex items-center justify-between rounded-2xl bg-leaf-soft py-1 pl-4 pr-1">
+      <p className="flex items-center justify-between bg-glow py-1 pl-4 pr-1">
         <span>
           Code <strong>{promo.code}</strong> takes {promo.percent}% off
         </span>
-        <button type="button" className="icon-btn hover:bg-leaf" onClick={() => setPromo(null)} aria-label="Remove promo code">
+        <button type="button" className="icon-btn hover:bg-lamp" onClick={() => setPromo(null)} aria-label="Remove promo code">
           <X className="size-4" aria-hidden="true" />
         </button>
       </p>

@@ -1,6 +1,6 @@
 import { isObject } from "@/lib/create-store";
 
-/** The API accepts the same list (DeliveryAddress in api/HomeStuff.Api/Checkout/OrderEndpoints.cs). */
+/** The API accepts the same list (DeliveryAddress in api/Antre.Api/Checkout/OrderEndpoints.cs). */
 export const countries = [
   "United States",
   "Canada",
@@ -21,7 +21,7 @@ export const toPhone = (value: string) => value.replace(/[\s().-]/g, "").replace
 
 /* What was typed at checkout, kept in this tab while the customer is on iyzico's page. */
 
-const DRAFT = "homestuff:checkout";
+const DRAFT = "antre:checkout";
 
 export type Draft = Partial<Record<string, string>>;
 

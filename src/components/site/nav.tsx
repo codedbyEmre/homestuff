@@ -1,52 +1,43 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
+import { roomHref, rooms } from "@/data/rooms";
 import { cx } from "@/lib/format";
 
-export const navLinks = [
-  { name: "Home", href: "/", match: ["/"] },
-  { name: "Shop", href: "/shop", match: ["/shop", "/products"] },
-  { name: "Collections", href: "/collections", match: ["/collections"] },
-  { name: "Deals", href: "/deals", match: ["/deals"] },
-  { name: "Blog", href: "/blog", match: ["/blog"] },
-];
-
-function NavList({ pathname }: { pathname: string | null }) {
+function NavList({ room }: { room: string | null }) {
   return (
-    <ul className="flex items-center gap-1 xl:gap-2">
-      {navLinks.map(({ name, href, match }) => {
-        const active =
-          pathname !== null &&
-          match.some((path) => pathname === path || (path !== "/" && pathname.startsWith(`${path}/`)));
-        return (
-          <li key={href}>
-            <Link
-              href={href}
-              aria-current={active ? "page" : undefined}
-              className={cx(
-                "block rounded-full px-4 py-2 text-[0.9375rem] font-medium transition-colors",
-                active ? "bg-leaf" : "hover:bg-leaf-soft",
-              )}
-            >
-              {name}
-            </Link>
-          </li>
-        );
-      })}
+    <ul className="flex h-full items-stretch">
+      {rooms.map(({ id, name }) => (
+        <li key={id} className="flex">
+          <Link
+            href={roomHref(id)}
+            aria-current={room === id ? "page" : undefined}
+            className={cx(
+              "relative flex items-center px-3.5 font-medium xl:px-5",
+              // Reaches over the wall below.
+              room === id ? "-mb-1.5 bg-lamp pb-1.5" : "hover:bg-glow",
+            )}
+          >
+            {name}
+          </Link>
+        </li>
+      ))}
     </ul>
   );
 }
 
 function ActiveNav() {
-  return <NavList pathname={usePathname()} />;
+  const inShop = usePathname() === "/shop";
+  const room = useSearchParams().get("room");
+  return <NavList room={inShop ? room : null} />;
 }
 
 export function Nav() {
   return (
-    <nav aria-label="Main" className="hidden lg:block">
-      <Suspense fallback={<NavList pathname={null} />}>
+    <nav aria-label="Rooms" className="hidden lg:block">
+      <Suspense fallback={<NavList room={null} />}>
         <ActiveNav />
       </Suspense>
     </nav>

@@ -53,8 +53,8 @@ function Choice({
   return (
     <label
       className={cx(
-        "flex min-h-14 items-center gap-3.5 rounded-2xl border px-4 py-3 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-forest",
-        checked ? "border-forest bg-leaf-soft" : "border-[#c9c7bf] bg-white hover:border-forest",
+        "flex min-h-14 items-center gap-3.5 border px-4 py-3 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-wall",
+        checked ? "border-wall bg-glow" : "border-edge bg-white hover:border-wall",
       )}
     >
       <input
@@ -63,7 +63,7 @@ function Choice({
         value={value}
         checked={checked}
         onChange={onChange}
-        className="size-5 shrink-0 accent-forest outline-none"
+        className="size-5 shrink-0 accent-wall outline-none"
       />
       <span className="flex-1">{children}</span>
       {aside && <span className="font-semibold">{aside}</span>}
@@ -100,18 +100,18 @@ export function CheckoutForm({ options }: { options: PaymentOptions }) {
   }, []);
 
   if (!hydrated || placed || account.status === "loading" || status === "loading") {
-    return <div className="min-h-[36rem] rounded-panel bg-panel" aria-busy="true" />;
+    return <div className="min-h-[36rem] bg-page" aria-busy="true" />;
   }
   if (status === "failed") {
     return (
-      <div className="rounded-panel bg-panel px-6">
+      <div className="walled">
         <CatalogNotice status={status} />
       </div>
     );
   }
   if (lines.length === 0) {
     return (
-      <div className="rounded-panel bg-panel px-6">
+      <div className="walled">
         <EmptyCart />
       </div>
     );
@@ -201,8 +201,8 @@ export function CheckoutForm({ options }: { options: PaymentOptions }) {
   }
 
   return (
-    <div className="grid items-start gap-5 lg:grid-cols-[1fr_25rem]">
-      <form id="checkout" noValidate onSubmit={submit} className="grid gap-8 rounded-panel bg-panel p-5 sm:p-8">
+    <div className="grid items-start gap-10 lg:grid-cols-[1fr_25rem] lg:gap-16">
+      <form id="checkout" noValidate onSubmit={submit} className="walled grid gap-10 pt-7">
         <Section title="Contact">
           <Field
             name="email"
@@ -215,7 +215,7 @@ export function CheckoutForm({ options }: { options: PaymentOptions }) {
           />
         </Section>
 
-        <Section title="Delivery Address">
+        <Section title="Delivery address">
           <div className="grid gap-4 sm:grid-cols-2">
             <Field
               name="firstName"
@@ -310,7 +310,7 @@ export function CheckoutForm({ options }: { options: PaymentOptions }) {
               {payment === "card" && (
                 <div className="grid gap-4 py-2">
                   {options.cardTest && (
-                    <p className="rounded-2xl bg-stone px-4 py-3 text-sm">
+                    <p className="bg-plaster px-4 py-3 text-sm">
                       <strong>Test mode.</strong> Only iyzico’s test cards work, and no money is taken.
                     </p>
                   )}
@@ -337,7 +337,7 @@ export function CheckoutForm({ options }: { options: PaymentOptions }) {
               </Choice>
             </div>
           ) : (
-            <p className="rounded-2xl bg-leaf-soft px-4 py-3">
+            <p className="bg-glow px-4 py-3">
               <span className="block font-semibold">Pay on delivery</span>
               <span className="block text-sm">
                 You pay when your order arrives. Card payment is not available right now.
@@ -347,12 +347,12 @@ export function CheckoutForm({ options }: { options: PaymentOptions }) {
         </Section>
       </form>
 
-      <aside aria-label="Order summary" className="grid gap-5 rounded-panel bg-panel p-5 sm:p-7 lg:sticky lg:top-24">
-        <h2 className="text-xl font-bold">Your Order</h2>
+      <aside aria-label="Order summary" className="grid gap-5 bg-plaster p-5 sm:p-7 lg:sticky lg:top-24">
+        <h2 className="text-xl font-bold">Your order</h2>
         <ul className="grid gap-3.5">
           {lines.map(({ key, product, option, qty }) => (
             <li key={key} className="flex items-center gap-3.5">
-              <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-stone">
+              <span className="relative size-14 shrink-0 overflow-hidden bg-plaster">
                 <Photo name={product.photo} focus={product.focus} zoom={product.zoom} ratio="1:1" alt="" sizes="56px" />
               </span>
               <span className="min-w-0 flex-1 leading-snug">
@@ -371,11 +371,11 @@ export function CheckoutForm({ options }: { options: PaymentOptions }) {
         <button type="submit" form="checkout" className="btn btn-solid min-h-12" disabled={busy}>
           {payment === "card"
             ? busy
-              ? "Opening Payment Page"
-              : "Continue to Payment"
+              ? "Opening payment page"
+              : "Continue to payment"
             : busy
-              ? "Placing Order"
-              : "Place Order"}
+              ? "Placing order"
+              : "Place order"}
         </button>
         {(failure || Object.keys(problems).length > 0) && (
           <p role="alert" className="text-center text-sm text-rust">

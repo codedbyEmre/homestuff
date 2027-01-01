@@ -26,13 +26,13 @@ export default async function CollectionPage({ params }: PageProps<"/collections
 
   return (
     <div className="shell pt-4">
-      <Breadcrumbs trail={[{ name: "Collections", href: "/collections" }, { name: collection.name }]} />
+      <Breadcrumbs trail={[{ name: "Sets", href: "/collections" }, { name: collection.name }]} />
       <div className="mt-5 grid items-center gap-6 lg:grid-cols-[1fr_1.35fr] lg:gap-12">
         <div className="max-lg:order-last">
           <h1 className="text-4xl font-bold leading-[1.06] sm:text-5xl">{collection.name}</h1>
           <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-muted">{collection.intro}</p>
         </div>
-        <div className="relative aspect-3/2 overflow-hidden rounded-panel bg-stone">
+        <div className="relative aspect-3/2 overflow-hidden bg-plaster">
           <Photo
             name={collection.photo}
             focus={collection.focus}
@@ -42,7 +42,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
           />
         </div>
       </div>
-      <ul className="mt-10 grid grid-cols-2 gap-3 rounded-panel bg-panel p-4 sm:gap-4 sm:p-7 md:grid-cols-3 xl:grid-cols-4 xl:gap-5">
+      <ul className="walled mt-12 pt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-y-11">
         {getProducts(await getProductSummaries(), collection.products).map((product) => (
           <li key={product.slug}>
             <ProductCard product={product} />

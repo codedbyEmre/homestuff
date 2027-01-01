@@ -50,7 +50,7 @@ export function ProviderButtons({ onProblem }: { onProblem: (text: string | null
               setOpening(null);
             }
           }}
-          className="flex h-12 w-full items-center justify-center rounded-full border border-[#747775] bg-white text-lg font-medium text-[#1f1f1f] transition duration-150 hover:not-disabled:border-black hover:not-disabled:shadow-float active:not-disabled:scale-[0.98] disabled:cursor-progress"
+          className="flex h-12 w-full items-center justify-center rounded-[2px] border border-[#747775] bg-white text-lg font-medium text-[#1f1f1f] transition duration-150 hover:not-disabled:border-black hover:not-disabled:shadow-float active:not-disabled:scale-[0.98] disabled:cursor-progress"
         >
           {/* A fixed width puts the two logos exactly below each other. */}
           <span className="grid w-[14.25rem] grid-cols-[1.75rem_1fr] items-center gap-2 whitespace-nowrap text-left">

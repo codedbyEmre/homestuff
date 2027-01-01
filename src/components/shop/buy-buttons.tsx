@@ -1,6 +1,6 @@
 "use client";
 
-import { Heart } from "lucide-react";
+import { Bookmark, Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { Product } from "@/lib/catalog";
 import { cx } from "@/lib/format";
@@ -8,11 +8,16 @@ import { addToCart, cart, openPanel, showToast, toggleWish, useIsWished } from "
 
 type Props = { product: Product; className?: string; qty?: number; option?: string };
 
+function add({ product, qty, option }: Props) {
+  addToCart(product, qty, option);
+  showToast(`${product.name} added`, { label: "View cart", run: () => openPanel("cart") });
+}
+
 export function AddToCartButton({ product, className, qty, option }: Props) {
   if (product.stock === 0) {
     return (
       <button type="button" className={cx("btn", className)} disabled>
-        Sold Out
+        Sold out
       </button>
     );
   }
@@ -20,13 +25,25 @@ export function AddToCartButton({ product, className, qty, option }: Props) {
     <button
       type="button"
       className={cx("btn", className)}
-      aria-label={`Add to Cart: ${product.name}`}
-      onClick={() => {
-        addToCart(product, qty, option);
-        showToast(`${product.name} added`, { label: "View Cart", run: () => openPanel("cart") });
-      }}
+      aria-label={`Add to cart: ${product.name}`}
+      onClick={() => add({ product, qty, option })}
     >
-      Add to Cart
+      Add to cart
+    </button>
+  );
+}
+
+/** The short way, for lists. */
+export function AddIconButton({ product }: { product: Product }) {
+  if (product.stock === 0) return <span className="shrink-0 py-0.5 text-sm text-muted">Sold out</span>;
+  return (
+    <button
+      type="button"
+      className="icon-btn relative z-10 shrink-0 border-2 border-wall hover:bg-lamp"
+      aria-label={`Add to cart: ${product.name}`}
+      onClick={() => add({ product })}
+    >
+      <Plus className="size-5" strokeWidth={2.25} aria-hidden="true" />
     </button>
   );
 }
@@ -38,8 +55,8 @@ export function BuyNowButton({ product, className, qty, option }: Props) {
   return (
     <button
       type="button"
-      className={cx("btn btn-solid", className)}
-      aria-label={`Buy Now: ${product.name}`}
+      className={cx("btn", className)}
+      aria-label={`Check out with ${product.name}`}
       onClick={() => {
         const wanted = option ?? product.option?.values[0];
         const inCart = cart.get().some((item) => item.slug === product.slug && item.option === wanted);
@@ -47,7 +64,7 @@ export function BuyNowButton({ product, className, qty, option }: Props) {
         router.push("/checkout");
       }}
     >
-      Buy Now
+      Check out now
     </button>
   );
 }
@@ -58,18 +75,16 @@ export function WishButton({ product, className }: { product: Product; className
     <button
       type="button"
       aria-pressed={wished}
-      aria-label={`Save ${product.name} to wishlist`}
-      className={cx("icon-btn", className)}
+      aria-label={`Save ${product.name} for later`}
+      className={cx("inline-flex min-h-11 items-center gap-2 font-medium underline-offset-4 hover:underline", className)}
       onClick={() => {
         toggleWish(product.slug);
-        if (wished) showToast("Removed from wishlist", { label: "Undo", run: () => toggleWish(product.slug) });
-        else showToast("Saved to wishlist", { label: "View", href: "/wishlist" });
+        if (wished) showToast("Removed from saved", { label: "Undo", run: () => toggleWish(product.slug) });
+        else showToast("Saved for later", { label: "View saved", href: "/wishlist" });
       }}
     >
-      <Heart
-        className={cx("size-[1.375rem] transition-colors", wished && "fill-forest text-forest")}
-        aria-hidden="true"
-      />
+      <Bookmark className={cx("size-5", wished && "fill-lamp")} strokeWidth={1.9} aria-hidden="true" />
+      {wished ? "Saved" : "Save for later"}
     </button>
   );
 }

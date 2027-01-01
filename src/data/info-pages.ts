@@ -75,8 +75,8 @@ export const legalPages: InfoPage[] = [
     title: "Privacy Policy",
     intro: "Placeholder text for this demo store. Replace it with a policy that matches your real data handling before launch.",
     sections: [
-      { heading: "What we save", paragraphs: ["Orders with your name, email and delivery address. Messages from the contact form and newsletter sign-ups. With an account, also your cart, your wishlist and a protected form of your password that nobody can read back."] },
-      { heading: "What stays in your browser", paragraphs: ["Without an account, your cart and wishlist never leave this browser. Copies of your orders are kept here as well, until you sign out or clear your site data."] },
+      { heading: "What we save", paragraphs: ["Orders with your name, email and delivery address. Messages from the contact form and newsletter sign-ups. With an account, also your cart, your saved things and a protected form of your password that nobody can read back."] },
+      { heading: "What stays in your browser", paragraphs: ["Without an account, your cart and saved things never leave this browser. Copies of your orders are kept here as well, until you sign out or clear your site data."] },
       { heading: "Who else is involved", paragraphs: ["Photos load directly from Unsplash, which sees your IP address like any website you visit."] },
       { heading: "Signing in with Google or Apple", paragraphs: ["Only if you choose it. They learn that you sign in here, and tell us your name, your email address and a number that stands for your account with them. We never see your password there. With Apple you can hide your email address."] },
       { heading: "Card payments", paragraphs: ["You enter your card on the page of iyzico, our payment provider, so we never see it. For the payment we send iyzico your name, email, phone number, address and IP address, and what you order. We do not save the phone number."] },
@@ -87,9 +87,9 @@ export const legalPages: InfoPage[] = [
     title: "Cookies",
     intro: "We only use cookies when you sign in.",
     sections: [
-      { heading: "The sign-in cookie", paragraphs: ["It is called homestuff and keeps you signed in for 30 days. Signing out removes it. It is not used for tracking."] },
+      { heading: "The sign-in cookie", paragraphs: ["It is called antre and keeps you signed in for 30 days. Signing out removes it. It is not used for tracking."] },
       { heading: "On the way through Google or Apple", paragraphs: ["If you sign in with one of them, two more cookies make sure that the answer belongs to you. They are removed when you are back, or expire within 15 minutes. Google and Apple use their own cookies on their own pages."] },
-      { heading: "Local storage", paragraphs: ["The site remembers your cart, your wishlist and a card payment you have started with your browser’s local storage. While you pay by card, the open tab also remembers what you typed at checkout. This is needed for the shop to work and is not used for tracking."] },
+      { heading: "Local storage", paragraphs: ["The site remembers your cart, your saved things and a card payment you have started with your browser’s local storage. While you pay by card, the open tab also remembers what you typed at checkout. This is needed for the shop to work and is not used for tracking."] },
       { heading: "How to clear it", paragraphs: ["Open your browser settings, find site data for this address and delete it. You are then signed out, and a cart you filled as a guest is empty again."] },
     ],
   },

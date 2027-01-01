@@ -17,7 +17,7 @@ export default function Page() {
       <PageHeader title="Checkout" />
       <div className="shell">
         <PreloadCatalog />
-        <Suspense fallback={<div className="min-h-[36rem] rounded-panel bg-panel" aria-busy="true" />}>
+        <Suspense fallback={<div className="min-h-[36rem] bg-page" aria-busy="true" />}>
           <Form />
         </Suspense>
       </div>

@@ -7,7 +7,7 @@ const CATALOG_TAG = "catalog";
 
 /** The products an empty database is filled with. */
 const seed = async (): Promise<unknown> =>
-  (await import("../../api/HomeStuff.Api/Data/Seed/catalog.json")).default;
+  (await import("../../api/Antre.Api/Data/Seed/catalog.json")).default;
 
 async function read(): Promise<unknown> {
   // An image can be built where no API runs. Its pages start from the seed, and pick up the real
@@ -19,12 +19,12 @@ async function read(): Promise<unknown> {
   try {
     response = await fetch(url);
   } catch (cause) {
-    const message = `The HomeStuff API does not answer at ${url}. The README says how to start it.`;
+    const message = `The Antre API does not answer at ${url}. The README says how to start it.`;
     if (process.env.NODE_ENV !== "development") throw new Error(message, { cause });
     console.warn(`${message} Until then you see the seed products, and cannot sign in or order.`);
     return seed();
   }
-  if (!response.ok) throw new Error(`The HomeStuff API answered ${response.status} at ${url}.`);
+  if (!response.ok) throw new Error(`The Antre API answered ${response.status} at ${url}.`);
   return response.json();
 }
 

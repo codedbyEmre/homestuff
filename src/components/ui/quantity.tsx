@@ -15,13 +15,13 @@ export function Quantity({
   label: string;
   compact?: boolean;
 }) {
-  const size = compact ? "size-9 pointer-coarse:size-11" : "size-11";
-  const button = `grid place-items-center rounded-full hover:bg-leaf-soft disabled:opacity-35 disabled:hover:bg-transparent ${size}`;
+  const size = compact ? "size-9 pointer-coarse:size-11" : "size-[3.125rem]";
+  const button = `grid place-items-center hover:bg-glow disabled:opacity-35 disabled:hover:bg-transparent ${size}`;
   return (
     <div
       role="group"
       aria-label={label}
-      className="inline-flex items-center rounded-full border border-[#c9c7bf] bg-white"
+      className="inline-flex items-center border border-edge"
     >
       <button
         type="button"

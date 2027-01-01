@@ -13,11 +13,11 @@ export function WishlistView() {
   const { catalog, status } = useCatalog(slugs.length > 0);
 
   if (!hydrated || (slugs.length > 0 && status === "loading")) {
-    return <div className="min-h-[20rem] rounded-panel bg-panel" aria-busy="true" />;
+    return <div className="min-h-[20rem] bg-page" aria-busy="true" />;
   }
   if (slugs.length > 0 && status === "failed") {
     return (
-      <div className="rounded-panel bg-panel px-6">
+      <div className="walled">
         <CatalogNotice status={status} />
       </div>
     );
@@ -25,19 +25,19 @@ export function WishlistView() {
   const saved = getProducts(catalog?.products ?? [], slugs);
   if (saved.length === 0) {
     return (
-      <div className="rounded-panel bg-panel px-6 py-16 text-center">
+      <div className="walled py-12">
         <h2 className="text-2xl font-bold">Nothing saved yet</h2>
-        <p className="mx-auto mt-2 max-w-[38ch] text-muted">
-          Tap the heart on any product and you will find it here next time.
+        <p className="mt-2 max-w-[38ch] text-muted">
+          Choose “Save for later” on a product’s page and you will find it here next time.
         </p>
         <Link href="/shop" className="btn btn-solid mt-5">
-          Browse Products
+          Look around
         </Link>
       </div>
     );
   }
   return (
-    <ul className="grid grid-cols-2 gap-3 rounded-panel bg-panel p-4 sm:gap-4 sm:p-7 md:grid-cols-3 xl:grid-cols-4 xl:gap-5">
+    <ul className="walled pt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-y-11">
       {saved.map((product) => (
         <li key={product.slug}>
           <ProductCard product={product} />

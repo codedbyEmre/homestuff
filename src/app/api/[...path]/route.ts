@@ -32,7 +32,7 @@ async function forward(request: Request, { params }: RouteContext<"/api/[...path
       redirect: "manual",
     });
   } catch (error) {
-    console.error(`The HomeStuff API does not answer at ${target.origin}.`, error);
+    console.error(`The Antre API does not answer at ${target.origin}.`, error);
     return problem(502, "unreachable", "The shop cannot be reached right now. Try again in a moment.");
   }
 

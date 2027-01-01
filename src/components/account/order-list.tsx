@@ -18,8 +18,8 @@ export function OrderList({ orders, showStatus }: { orders: OrderView[]; showSta
     <ul className="mt-5 grid gap-3">
       {orders.map((order, index) => (
         <li key={order.number}>
-          <details open={index === 0} className="group rounded-card bg-card">
-            <summary className="flex list-none items-center gap-4 rounded-card p-4 sm:px-6 [&::-webkit-details-marker]:hidden">
+          <details open={index === 0} className="group border border-line">
+            <summary className="flex list-none items-center gap-4 p-4 sm:px-6 [&::-webkit-details-marker]:hidden">
               <span className="min-w-0 flex-1">
                 <span className="block font-bold">{order.number}</span>
                 <span className="block text-sm text-muted">
@@ -29,8 +29,8 @@ export function OrderList({ orders, showStatus }: { orders: OrderView[]; showSta
               {showStatus && (
                 <span
                   className={cx(
-                    "rounded-full px-3 py-1 text-sm font-semibold max-sm:hidden",
-                    order.status === "delivered" || order.status === "cancelled" ? "bg-stone" : "bg-leaf",
+                    "door px-3 py-1 text-sm font-semibold max-sm:hidden",
+                    order.status === "delivered" || order.status === "cancelled" ? "bg-plaster" : "bg-lamp",
                   )}
                 >
                   {statusNames[order.status]}
@@ -39,9 +39,9 @@ export function OrderList({ orders, showStatus }: { orders: OrderView[]; showSta
               <span className="font-semibold tabular-nums">{formatPrice(order.totals.total)}</span>
               <ChevronDown className="size-5 transition-transform group-open:rotate-180" aria-hidden="true" />
             </summary>
-            <div className="px-4 pb-5 sm:px-6 [&_.bg-card]:bg-panel">
+            <div className="px-4 pb-5 sm:px-6">
               {showStatus && (
-                <p className="mb-4 text-sm font-semibold text-forest sm:hidden">{statusNames[order.status]}</p>
+                <p className="mb-4 text-sm font-semibold text-wall sm:hidden">{statusNames[order.status]}</p>
               )}
               <OrderDetails order={order} />
             </div>

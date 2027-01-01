@@ -368,13 +368,7 @@ export interface components {
             price: number;
             /** Format: double */
             compareAt: null | number;
-            /** Format: double */
-            rating: number;
-            /** Format: int32 */
-            reviews: number;
-            badge: null | string;
             isNew: boolean;
-            bestSeller: boolean;
             photo: string;
             focus: null | number[];
             /** Format: double */

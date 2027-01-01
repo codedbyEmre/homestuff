@@ -3,18 +3,18 @@ import Link from "next/link";
 import { ContactForm } from "@/components/site/contact-form";
 import { PageHeader } from "@/components/ui/page-header";
 
-export const metadata: Metadata = { title: "Contact Us" };
+export const metadata: Metadata = { title: "Write to us" };
 
 export default function ContactPage() {
   return (
     <>
-      <PageHeader title="Contact Us">We reply within one business day, usually sooner.</PageHeader>
-      <div className="shell grid items-start gap-5 lg:grid-cols-[1fr_22rem]">
-        <div className="rounded-panel bg-panel p-6 sm:p-10">
+      <PageHeader title="Write to us">We reply within one business day, usually sooner.</PageHeader>
+      <div className="shell grid items-start gap-10 lg:grid-cols-[1fr_22rem] lg:gap-16">
+        <div className="walled pt-7">
           <ContactForm />
         </div>
-        <aside className="rounded-panel bg-leaf p-6 sm:p-7">
-          <h2 className="text-xl font-bold">Faster Answers</h2>
+        <aside className="bg-plaster p-6 sm:p-7">
+          <h2 className="text-xl font-bold">Faster answers</h2>
           <ul className="mt-3 grid gap-1">
             <li>
               <Link href="/help/shipping" className="link inline-block py-1.5">
@@ -32,9 +32,9 @@ export default function ContactPage() {
               </Link>
             </li>
           </ul>
-          <p className="mt-5 border-t border-forest/20 pt-5">
+          <p className="mt-5 border-t border-line pt-5">
             Monday to Friday, 9 am to 6 pm
-            <span className="block">help@homestuff.example</span>
+            <span className="block">help@antre.example</span>
           </p>
         </aside>
       </div>

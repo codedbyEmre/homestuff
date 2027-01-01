@@ -17,14 +17,14 @@ const find = (topic: string) => helpPages.find(({ slug }) => slug === topic);
 
 export async function generateMetadata({ params }: PageProps<"/help/[topic]">): Promise<Metadata> {
   const { topic } = await params;
-  return { title: topic === "faq" ? "FAQ" : (find(topic)?.title ?? "Page not found") };
+  return { title: topic === "faq" ? "Common questions" : (find(topic)?.title ?? "Page not found") };
 }
 
 const Contact = () => (
   <p className="mt-9 border-t border-line pt-6">
     Did not find your answer?{" "}
     <Link href="/contact" className="link font-semibold">
-      Contact us
+      Write to us
     </Link>
   </p>
 );
@@ -34,16 +34,16 @@ export default async function HelpPage({ params }: PageProps<"/help/[topic]">) {
   if (topic === "faq") {
     return (
       <>
-        <PageHeader title="FAQ">The questions we get most often.</PageHeader>
+        <PageHeader title="Common questions">The questions we get most often.</PageHeader>
         <div className="shell">
-          <div className="rounded-panel bg-panel p-6 sm:p-10">
+          <div className="walled pt-5">
             <div className="max-w-[48rem] divide-y divide-line">
               {faq.map(({ question, answer }) => (
                 <details key={question} className="group">
                   <summary className="flex list-none items-center justify-between gap-6 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
                     {question}
                     <ChevronDown
-                      className="size-5 shrink-0 text-forest transition-transform group-open:rotate-180"
+                      className="size-5 shrink-0 text-wall transition-transform group-open:rotate-180"
                       aria-hidden="true"
                     />
                   </summary>

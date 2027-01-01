@@ -17,7 +17,7 @@ export function CatalogNotice({ status }: { status: CatalogStatus }) {
         The products could not be loaded. Check your connection and try again.
       </p>
       <button type="button" className="btn btn-line mt-5" onClick={() => void reloadCatalog()}>
-        Try Again
+        Try again
       </button>
     </div>
   );
